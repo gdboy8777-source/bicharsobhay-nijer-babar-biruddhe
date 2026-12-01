@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition, staticFile, Audio } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/HindSiliguri';
+import timing from './production/shot_timing.json';
 import { StoryAnimation } from './compositions/StoryAnimation';
 import { CharacterSheet } from './approvals/CharacterSheet';
 import { EnvironmentSheet } from './approvals/EnvironmentSheet';
@@ -23,7 +24,7 @@ export const RemotionRoot: React.FC = () => {
             {/* Narration is embedded only in final renders; preview comps render silent */}
           </>
         )}
-        durationInFrames={30 * 10}
+        durationInFrames={timing.totalFrames}
         fps={fps}
         width={1920}
         height={1080}

@@ -17,6 +17,6 @@ if (from > to) {
 }
 console.log(`segment ${idx}: frames ${from}-${to}`);
 execSync(
-  `npx remotion render StoryAnimation out/segment_${idx}.mp4 --codec=h264 --frame-start=${from} --frame-end=${to + 1} --log=error`,
+  `npx remotion render StoryAnimation out/segment_${idx}.mp4 --codec=h264 --frames=${from}-${to} --log=error`,
   { stdio: 'inherit' }
 );

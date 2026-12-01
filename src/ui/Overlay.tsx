@@ -131,15 +131,20 @@ export const SpotlightOverlay: React.FC = () => (
 // ======================= SVG-context versions (for composing scenes in one <svg>) =======================
 
 // SVG speech bubble using foreignObject (Chromium/Remotion renders it)
-export const SpeechBubbleSVG: React.FC<BubbleSpec & { delay?: number }> = ({ text, from, x, y, width = 520, delay = 0 }) => {
+export const SpeechBubbleSVG: React.FC<BubbleSpec & { delay?: number; hideAfter?: number }> = ({ text, from, x, y, width = 520, delay = 0, hideAfter }) => {
   const frame = useCurrentFrame();
   const pop = interpolate(frame, [delay, delay + 12], [0.85, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.3)),
   });
   const fade = interpolate(frame, [delay, delay + 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const outFade = hideAfter !== undefined
+    ? interpolate(frame, [hideAfter, hideAfter + 6], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : 1;
+  const vis = fade * outFade;
+  if (vis <= 0.01) return null;
   const h = Math.max(120, Math.ceil(text.length / 22) * 66 + 40);
   return (
-    <g transform={`translate(${from === 'right' ? x - width : x}, ${y - h})`} opacity={fade}>
+    <g transform={`translate(${from === 'right' ? x - width : x}, ${y - h})`} opacity={vis}>
       <g transform={`scale(${pop})`} style={{ transformOrigin: from === 'left' ? `${x}px ${y}px` : `${x}px ${y}px` }}>
         <foreignObject x={0} y={0} width={width} height={h}>
           <div style={{
