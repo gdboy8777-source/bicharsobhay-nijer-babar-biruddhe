@@ -333,13 +333,13 @@ export const TribunalCourtyard_G: React.FC<{ frame?: number }> = ({ frame = 0 })
     {/* benches */}
     <Bench x={1150} y={880} s={1.2} />
     <Bench x={1520} y={930} s={1.0} />
-    {/* villagers on benches / standing (background line-up) */}
-    <Character id="villager_b" x={1080} y={882} scale={0.62} expr="neutral" facing="left" arms="front" />
-    <Character id="villager_c" x={1230} y={882} scale={0.6} expr="neutral" facing="right" arms="idle" />
-    <Character id="villager_a" x={1430} y={932} scale={0.55} expr="neutral" facing="left" arms="idle" />
-    <Character id="villager_b" x={1660} y={935} scale={0.52} expr="neutral" facing="right" arms="front" />
+    {/* v3: villagers SITTING on benches (narrator: বসেছিল, চা-পানি) with micro-loops */}
+    <Character id="villager_b" x={1100} y={838} scale={0.62} expr="neutral" facing="left" arms="idle" action="sit" t={frame} />
+    <Character id="villager_c" x={1240} y={838} scale={0.6} expr="neutral" facing="right" arms="idle" action="tea" t={frame + 40} />
+    <Character id="villager_a" x={1480} y={888} scale={0.55} expr="neutral" facing="left" arms="idle" action="sit" t={frame + 90} />
+    <Character id="villager_b" x={1610} y={888} scale={0.52} expr="neutral" facing="right" arms="idle" action="sit" t={frame + 130} />
     {/* standing villager leaning on wall */}
-    <Character id="villager_a" x={760} y={760} scale={0.5} expr="neutral" facing="right" arms="idle" />
+    <Character id="villager_a" x={760} y={760} scale={0.5} expr="neutral" facing="right" arms="idle" t={frame} />
     {/* tea cup on bench + steam (static one-off) */}
     <TeaCup x={1290} y={838} s={1.1} />
     <Steam x={1290} y={832} frame={frame} s={0.7} />
@@ -441,6 +441,8 @@ export const HomeInterior_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
     <line x1={558} y1={300} x2={558} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={597} y1={300} x2={597} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={636} y1={300} x2={636} y2={400} stroke={OUTLINE} strokeWidth={3} />
+    {/* v3: light shaft from window */}
+    <path d="M 520 300 L 670 300 L 900 760 L 640 760 Z" fill="#F0EDE5" opacity={0.10} />
     {/* --- v2 enrichment: interior life --- */}
     <KanthaWall x={1240} y={280} />
     <g transform="translate(1520, 470)">
@@ -507,6 +509,17 @@ export const KuddusLand_G: React.FC<{ showSurveyStake?: boolean; frame?: number 
         <line x1={fx - 10} y1={fy + 6} x2={fx + 10} y2={fy - 6} />
       </g>
     ))}
+    {/* v3: falling guava leaf */}
+    {(() => {
+      const t = (frame % 260) / 260;
+      const lx = 1500 + Math.sin(t * 9) * 60 + t * 120;
+      const ly = 420 + t * 380;
+      const rot = t * 340;
+      return t < 0.85 ? (
+        <path d={`M ${lx} ${ly} q 10 -6 20 0 q -10 8 -20 0 Z`} fill={FOLIAGE}
+          stroke={OUTLINE} strokeWidth={2} opacity={0.7} transform={`rotate(${rot} ${lx} ${ly})`} />
+      ) : null;
+    })()}
   </>
 );
 export const KuddusLand: React.FC<{ showSurveyStake?: boolean }> = () => (
@@ -629,6 +642,8 @@ export const NilaRoom_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
     {/* window */}
     <rect x={300} y={280} width={160} height={120} rx={4} fill="#3A2A1E18" stroke={OUTLINE} strokeWidth={4} />
     <line x1={380} y1={280} x2={380} y2={400} stroke={OUTLINE} strokeWidth={3} />
+    {/* v3: evening light shaft */}
+    <path d="M 300 280 L 460 280 L 700 760 L 460 760 Z" fill="#F0EDE5" opacity={0.09} />
     {/* --- v2 enrichment: study corner --- */}
     <BookStack x={980} y={560} />
     <g transform="translate(1120, 560)">
@@ -704,13 +719,14 @@ export const NightLand_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
     <ellipse cx={1660} cy={520} rx={190} ry={110} fill="#12100E" />
     <path d="M 1630 760 C 1622 660 1616 600 1610 540 L 1650 540 C 1646 620 1644 690 1646 760 Z" fill="#12100E" />
     {/* ground barely visible */}
-    <rect y={640} width={1920} height={440} fill="#221A14" />
+    <rect y={640} width={1920} height={440} fill="#2E2418" />
     <line x1={0} y1={640} x2={1920} y2={640} stroke="#0E0C0A" strokeWidth={4} />
     {/* stake silhouette */}
     <line x1={960} y1={640} x2={960} y2={800} stroke="#0E0C0A" strokeWidth={16} strokeLinecap="round" />
-    {/* lantern glow pool */}
-    <circle cx={920} cy={700} r={300} fill={WARM_GLOW} opacity={0.13} />
-    <circle cx={920} cy={700} r={170} fill={WARM_GLOW} opacity={0.16} />
+    {/* lantern glow pool (v3: brighter so characters read) */}
+    <circle cx={920} cy={700} r={340} fill={WARM_GLOW} opacity={0.20} />
+    <circle cx={920} cy={700} r={210} fill={WARM_GLOW} opacity={0.24} />
+    <circle cx={920} cy={700} r={120} fill={WARM_GLOW} opacity={0.22} />
     {/* --- v2 enrichment: night life --- */}
     <Stars frame={frame} />
     <Moon />

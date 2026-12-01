@@ -238,10 +238,10 @@ export const VignetteSVG: React.FC = () => (
 export const NightOverlaySVG: React.FC = () => (
   <g>
     <defs>
-      <radialGradient id="ng" cx="46%" cy="62%" r="75%">
-        <stop offset="0%" stopColor="#F0C060" stopOpacity={0.22} />
-        <stop offset="72%" stopColor="#0A0806" stopOpacity={0.82} />
-        <stop offset="100%" stopColor="#0A0806" stopOpacity={0.9} />
+      <radialGradient id="ng" cx="46%" cy="62%" r="78%">
+        <stop offset="0%" stopColor="#F0C060" stopOpacity={0.10} />
+        <stop offset="58%" stopColor="#0A0806" stopOpacity={0.42} />
+        <stop offset="100%" stopColor="#0A0806" stopOpacity={0.62} />
       </radialGradient>
     </defs>
     <rect width={1920} height={1080} fill="url(#ng)" />

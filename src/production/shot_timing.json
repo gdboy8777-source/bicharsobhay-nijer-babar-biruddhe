@@ -2,12 +2,11 @@
  "fps": 30,
  "width": 1920,
  "height": 1080,
- "audio": "audio/Narration.wav",
- "audioDurationSec": 1516.46,
  "totalFrames": 45494,
+ "audio": "audio/Narration.wav",
  "scenes": [
   {
-   "id": "S000",
+   "id": "N000",
    "bg": "tribunal",
    "startFrame": 0,
    "endFrame": 465,
@@ -22,15 +21,6 @@
      "gesture"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
@@ -38,6 +28,15 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "amin",
@@ -55,11 +54,11 @@
    },
    "bubbles": [
     {
-     "text": "আমি কারও জমি দখল করি নাই। জমির মাপ যেটা, সেই হিসাবেই আমি আছি।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 134,
-     "endFrame": 302
+     "text": "আমি কারও জমি দখল করি নাই। জমির মাপ যেটা, সেই হিসাবেই আমি আছি।",
+     "startFrame": 125,
+     "endFrame": 319,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -69,24 +68,87 @@
      "endFrame": 302
     }
    ],
-   "note": "Hook: repeated claim; banner text 'একটা জমির বিচার'"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 134,
+     "endFrame": 302,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 134,
+     "endFrame": 302,
+     "expr": "worry"
+    }
+   ],
+   "note": "Hook: repeated claim; banner text 'একটা জমির বিচার'",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S001",
-   "bg": "title",
+   "id": "N001",
+   "bg": "tribunal",
    "startFrame": 465,
    "endFrame": 570,
-   "chars": [],
-   "overlay": "none",
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     1330,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1480,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1800,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
    "props": {
     "title": "বিচারসভায় নিজের বাবার বিরুদ্ধে দাঁড়াল মেয়ে",
-    "sub": "একটি পারিবারিক গল্প"
+    "sub": "একটি পারিবারিক গল্প",
+    "title_window": [
+     465,
+     533
+    ]
    },
    "bubbles": [],
-   "note": "TITLE CARD — placed after hook line 2"
+   "mouths": [],
+   "exprAt": [],
+   "note": "tribunal description + Majid respected elder",
+   "actions": {
+    "jaalal": "tea"
+   },
+   "fx": []
   },
   {
-   "id": "S002",
+   "id": "N002",
    "bg": "tribunal",
    "startFrame": 570,
    "endFrame": 1541,
@@ -101,17 +163,8 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
-     960,
+     1330,
      935,
      0.92,
      "calm",
@@ -119,8 +172,17 @@
      "idle"
     ],
     [
+     "kuddus",
+     1480,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
-     1660,
+     1800,
      940,
      0.9,
      "neutral",
@@ -132,13 +194,20 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "tribunal description + Majid respected elder"
+   "exprAt": [],
+   "note": "tribunal description + Majid respected elder",
+   "actions": {
+    "jaalal": "tea",
+    "kuddus": "sit",
+    "majid_present": "point"
+   },
+   "fx": []
   },
   {
-   "id": "S003",
+   "id": "N003",
    "bg": "tribunal",
    "startFrame": 1541,
-   "endFrame": 2107,
+   "endFrame": 2002,
    "chars": [
     [
      "kuddus",
@@ -151,7 +220,7 @@
     ],
     [
      "jaalal",
-     1450,
+     1330,
      935,
      0.9,
      "calm",
@@ -163,14 +232,30 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Kuddus close-mid with cloth bag; silent anger"
+   "exprAt": [],
+   "note": "Kuddus close-mid with cloth bag; silent anger",
+   "actions": {
+    "kuddus": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S004",
+   "id": "N004",
    "bg": "tribunal",
-   "startFrame": 2107,
-   "endFrame": 2738,
+   "startFrame": 2002,
+   "endFrame": 3248,
    "chars": [
+    [
+     "majid_present",
+     480,
+     950,
+     0.95,
+     "neutral",
+     "right",
+     "idle"
+    ],
     [
      "jaalal",
      860,
@@ -190,15 +275,6 @@
      "front"
     ],
     [
-     "majid_present",
-     480,
-     950,
-     0.95,
-     "neutral",
-     "right",
-     "idle"
-    ],
-    [
      "kuddus",
      1750,
      945,
@@ -212,163 +288,94 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "দুইজনই আমার পরিচিত মানুষ। কারও সঙ্গে কারও শত্রুতা নাই। একটা জমির সীমানা নিয়া এত বছরের ঝামেলা। আজকে মাপজোখের হিসাবটা মিলাইয়া ফেলি। যার যতটুকু পাওনা, সে ততটুকুই নিবে।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 2089,
-     "endFrame": 2633
-    }
-   ],
-   "mouths": [
+     "startFrame": 2080,
+     "endFrame": 2649,
+     "from": "left"
+    },
     {
      "char": "majid_present",
-     "startFrame": 2089,
-     "endFrame": 2633
-    }
-   ],
-   "note": "Jaalal opens proceedings (L9 dialogue)"
-  },
-  {
-   "id": "S005",
-   "bg": "tribunal",
-   "startFrame": 2738,
-   "endFrame": 3050,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "neutral",
-     "right",
-     "front"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "আমার কোনো আপত্তি নাই মাস্টার সাহেব। তবে মিথ্যা অভিযোগ শুনতে শুনতে বিরক্ত হইয়া গেছি।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 2706,
-     "endFrame": 2945
-    }
-   ],
-   "mouths": [
+     "startFrame": 2697,
+     "endFrame": 2961,
+     "from": "left"
+    },
     {
-     "char": "majid_present",
-     "startFrame": 2706,
-     "endFrame": 2945
-    }
-   ],
-   "note": "Majid: 'আপত্তি নাই… বিরক্ত'"
-  },
-  {
-   "id": "S006",
-   "bg": "tribunal",
-   "startFrame": 3050,
-   "endFrame": 3353,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "angry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
+     "char": "kuddus",
      "text": "মজিদ ভাই, অভিযোগ যদি মিথ্যা হয়, তাইলে মাপতে সমস্যা কী?",
-     "from": "right",
-     "char": "kuddus",
-     "startFrame": 2998,
-     "endFrame": 3139
+     "startFrame": 2989,
+     "endFrame": 3155,
+     "from": "right"
     }
    ],
    "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 2089,
+     "endFrame": 2633
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 2706,
+     "endFrame": 2945
+    },
     {
      "char": "kuddus",
      "startFrame": 2998,
      "endFrame": 3139
     }
    ],
-   "note": "Kuddus: 'অভিযোগ মিথ্যা হলে মাপতে সমস্যা কী?'"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 2089,
+     "endFrame": 2633,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 2089,
+     "endFrame": 2633,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 2706,
+     "endFrame": 2945,
+     "expr": "angry"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 2706,
+     "endFrame": 2945,
+     "expr": "sad"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 2998,
+     "endFrame": 3139,
+     "expr": "shock"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 2998,
+     "endFrame": 3139,
+     "expr": "shock"
+    }
+   ],
+   "note": "Jaalal opens proceedings (L9 dialogue)",
+   "actions": {
+    "jaalal": "point"
+   },
+   "fx": []
   },
   {
-   "id": "S007",
+   "id": "N005",
    "bg": "tribunal",
-   "startFrame": 3353,
-   "endFrame": 3598,
+   "startFrame": 3248,
+   "endFrame": 3392,
    "chars": [
-    [
-     "amin",
-     1000,
-     950,
-     1.05,
-     "neutral",
-     "right",
-     "front"
-    ],
     [
      "jaalal",
      520,
@@ -377,62 +384,94 @@
      "calm",
      "right",
      "gesture"
+    ],
+    [
+     "amin",
+     1000,
+     950,
+     1.05,
+     "neutral",
+     "right",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Amin unrolls old map (map prop)"
+   "exprAt": [],
+   "note": "Amin unrolls old map (map prop)",
+   "actions": {
+    "jaalal": "point"
+   },
+   "fx": []
   },
   {
-   "id": "S008",
+   "id": "N006",
    "bg": "tribunal",
-   "startFrame": 3598,
-   "endFrame": 3785,
+   "startFrame": 3392,
+   "endFrame": 3493,
    "chars": [
     [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
+     "jaalal",
+     520,
+     945,
+     0.95,
+     "calm",
      "right",
-     "idle"
+     "gesture"
     ],
     [
-     "kuddus",
-     1360,
+     "amin",
+     1000,
      950,
-     1.0,
-     "worry",
-     "left",
+     1.05,
+     "neutral",
+     "right",
      "front"
-    ],
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Amin unrolls old map (map prop)",
+   "actions": {
+    "jaalal": "point"
+   },
+   "fx": []
+  },
+  {
+   "id": "N007",
+   "bg": "tribunal",
+   "startFrame": 3493,
+   "endFrame": 3741,
+   "chars": [
     [
      "jaalal",
-     960,
-     935,
-     0.92,
+     520,
+     945,
+     0.95,
      "calm",
+     "right",
+     "gesture"
+    ],
+    [
+     "nila_present",
+     960,
+     950,
+     1.05,
+     "neutral",
      "right",
      "idle"
     ],
     [
      "amin",
-     1660,
-     940,
-     0.9,
+     1110,
+     950,
+     1.05,
      "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
      "right",
      "front"
     ]
@@ -441,11 +480,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "মা নীলা, এদিকে আয় তো।",
-     "from": "left",
      "char": "nila_present",
-     "startFrame": 3585,
-     "endFrame": 3680
+     "text": "মা নীলা, এদিকে আয় তো।",
+     "startFrame": 3576,
+     "endFrame": 3696,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -455,20 +494,56 @@
      "endFrame": 3680
     }
    ],
-   "note": "Jaalal calls Nila (L17)"
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 3585,
+     "endFrame": 3680,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 3585,
+     "endFrame": 3680,
+     "expr": "worry"
+    }
+   ],
+   "note": "Amin unrolls old map (map prop)",
+   "actions": {
+    "nila_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S009",
+   "id": "N008",
    "bg": "tribunal",
-   "startFrame": 3785,
-   "endFrame": 4076,
+   "startFrame": 3741,
+   "endFrame": 3785,
    "chars": [
+    [
+     "jaalal",
+     380,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
     [
      "majid_present",
      620,
      950,
      1.0,
      "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "shafik",
+     980,
+     940,
+     0.9,
+     "neutral",
      "right",
      "idle"
     ],
@@ -482,11 +557,11 @@
      "front"
     ],
     [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
+     "nila_present",
+     1510,
+     945,
+     0.94,
+     "worry",
      "right",
      "idle"
     ],
@@ -498,10 +573,64 @@
      "neutral",
      "left",
      "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Nila seated with Shafik, then stands",
+   "actions": {
+    "nila_present": "sit"
+   },
+   "fx": []
+  },
+  {
+   "id": "N009",
+   "bg": "tribunal",
+   "startFrame": 3785,
+   "endFrame": 3971,
+   "chars": [
+    [
+     "jaalal",
+     380,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "shafik",
+     980,
+     940,
+     0.9,
+     "neutral",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "nila_present",
-     790,
+     1510,
      945,
      0.94,
      "worry",
@@ -509,25 +638,30 @@
      "idle"
     ],
     [
-     "shafik",
-     900,
+     "amin",
+     1660,
      940,
      0.9,
      "neutral",
-     "right",
-     "idle"
+     "left",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Nila seated with Shafik, then stands"
+   "exprAt": [],
+   "note": "Nila seated with Shafik, then stands",
+   "actions": {
+    "nila_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S010",
+   "id": "N010",
    "bg": "tribunal",
-   "startFrame": 4076,
+   "startFrame": 3971,
    "endFrame": 4286,
    "chars": [
     [
@@ -540,12 +674,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -558,6 +692,15 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
@@ -565,26 +708,17 @@
      "neutral",
      "left",
      "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [
     {
-     "text": "তুই তো তখন ছোট ছিলি। তোর আব্বার সঙ্গে জমিতে গিয়েছিলি, তাই না?",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 4023,
-     "endFrame": 4181
+     "text": "তুই তো তখন ছোট ছিলি। তোর আব্বার সঙ্গে জমিতে গিয়েছিলি, তাই না?",
+     "startFrame": 4014,
+     "endFrame": 4197,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -594,10 +728,26 @@
      "endFrame": 4181
     }
    ],
-   "note": "Jaalal question (L21)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 4023,
+     "endFrame": 4181,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 4023,
+     "endFrame": 4181,
+     "expr": "worry"
+    }
+   ],
+   "note": "Jaalal question (L21)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S011",
+   "id": "N011",
    "bg": "tribunal",
    "startFrame": 4286,
    "endFrame": 4547,
@@ -612,12 +762,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -630,6 +780,15 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
@@ -637,25 +796,72 @@
      "neutral",
      "left",
      "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [],
-   "mouths": [],
-   "note": "Nila looks at father; he lowers eyes"
+   "bubbles": [
+    {
+     "char": "nila_present",
+     "text": "জ্বি।",
+     "startFrame": 4448,
+     "endFrame": 4489,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "সেদিন কী দেখছিলি, মনে আছে?",
+     "startFrame": 4463,
+     "endFrame": 4518,
+     "from": "left"
+    }
+   ],
+   "mouths": [
+    {
+     "char": "nila_present",
+     "startFrame": 4457,
+     "endFrame": 4472
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 4472,
+     "endFrame": 4501
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 4457,
+     "endFrame": 4472,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 4457,
+     "endFrame": 4472,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 4472,
+     "endFrame": 4501,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 4472,
+     "endFrame": 4501,
+     "expr": "worry"
+    }
+   ],
+   "note": "Nila looks at father; he lowers eyes",
+   "actions": {
+    "amin": "tie"
+   },
+   "fx": []
   },
   {
-   "id": "S012",
+   "id": "N012",
    "bg": "tribunal",
    "startFrame": 4547,
    "endFrame": 4606,
@@ -670,12 +876,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -688,6 +894,15 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
@@ -695,51 +910,23 @@
      "neutral",
      "left",
      "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
     ]
    ],
    "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "জ্বি।",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 4457,
-     "endFrame": 4472
-    },
-    {
-     "text": "সেদিন কী দেখছিলি, মনে আছে?",
-     "from": "right",
-     "char": "jaalal",
-     "startFrame": 4472,
-     "endFrame": 4501
-    }
-   ],
-   "mouths": [
-    {
-     "char": "nila_present",
-     "startFrame": 4457,
-     "endFrame": 4472
-    },
-    {
-     "char": "jaalal",
-     "startFrame": 4472,
-     "endFrame": 4501
-    }
-   ],
-   "note": "Nila 'জ্বি।' + Jaalal follow-up (L26 via jaalal mouth)"
+   "props": {
+    "stakes_red": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Nila's eyes fall on red-string survey stakes",
+   "actions": {
+    "amin": "tie"
+   },
+   "fx": []
   },
   {
-   "id": "S013",
+   "id": "N013",
    "bg": "tribunal",
    "startFrame": 4606,
    "endFrame": 4982,
@@ -754,12 +941,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -772,21 +959,21 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
      0.9,
      "neutral",
      "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
      "front"
     ]
    ],
@@ -796,10 +983,15 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Nila's eyes fall on red-string survey stakes"
+   "exprAt": [],
+   "note": "Nila's eyes fall on red-string survey stakes",
+   "actions": {
+    "amin": "tie"
+   },
+   "fx": []
   },
   {
-   "id": "S014",
+   "id": "N014",
    "bg": "spotlight",
    "startFrame": 4982,
    "endFrame": 5501,
@@ -820,41 +1012,56 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Flashback transition: young Nila + lantern memory (emotional insert)"
+   "exprAt": [],
+   "note": "Flashback transition: young Nila + lantern memory (emotional insert)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S015",
-   "bg": "home_ext",
+   "id": "N015",
+   "bg": "home_int",
    "startFrame": 5501,
    "endFrame": 5616,
    "chars": [
     [
-     "majid_young",
-     700,
-     950,
+     "amena",
+     480,
+     905,
      1.0,
-     "neutral",
+     "sad",
      "right",
      "idle"
     ],
     [
      "nila_14",
-     1150,
+     900,
      950,
-     1.1,
-     "neutral",
+     1.05,
+     "worry",
      "left",
      "idle"
+    ],
+    [
+     "majid_young",
+     1350,
+     950,
+     1.0,
+     "sad",
+     "left",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Flashback: village exterior, young Nila + young Majid"
+   "exprAt": [],
+   "note": "Poor home: Amena sick in bed; medicine bottle on table",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S016",
+   "id": "N016",
    "bg": "home_int",
    "startFrame": 5616,
    "endFrame": 6033,
@@ -891,10 +1098,13 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Poor home: Amena sick in bed; medicine bottle on table"
+   "exprAt": [],
+   "note": "Poor home: Amena sick in bed; medicine bottle on table",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S017",
+   "id": "N017",
    "bg": "home_int",
    "startFrame": 6033,
    "endFrame": 6361,
@@ -915,10 +1125,13 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Doctor cost reality; Majid near medicine papers"
+   "exprAt": [],
+   "note": "Doctor cost reality; Majid near medicine papers",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S018",
+   "id": "N018",
    "bg": "tea_shop",
    "startFrame": 6361,
    "endFrame": 6653,
@@ -955,13 +1168,16 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Asking villagers for loans — refusals at tea shop"
+   "exprAt": [],
+   "note": "Asking villagers for loans — refusals at tea shop",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S019",
+   "id": "N019",
    "bg": "home_ext",
    "startFrame": 6653,
-   "endFrame": 6871,
+   "endFrame": 6766,
    "chars": [
     [
      "kuddus",
@@ -988,12 +1204,15 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Kuddus brings 70,000 taka"
+   "exprAt": [],
+   "note": "Kuddus brings 70,000 taka",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S020",
+   "id": "N020",
    "bg": "home_ext",
-   "startFrame": 6871,
+   "startFrame": 6766,
    "endFrame": 7120,
    "chars": [
     [
@@ -1021,11 +1240,11 @@
    },
    "bubbles": [
     {
-     "text": "মজিদ ভাই, ভাবির চিকিৎসা আগে করেন। ট্যাহার জন্য চিন্তা কইরেন না। সময় পাইলে দিয়েন।",
-     "from": "right",
      "char": "majid_young",
-     "startFrame": 6829,
-     "endFrame": 7015
+     "text": "মজিদ ভাই, ভাবির চিকিৎসা আগে করেন। ট্যাহার জন্য চিন্তা কইরেন না। সময় পাইলে দিয়েন।",
+     "startFrame": 6820,
+     "endFrame": 7031,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -1035,13 +1254,31 @@
      "endFrame": 7015
     }
    ],
-   "note": "Kuddus: 'ভাবির চিকিৎসা আগে করেন' (L43)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 6829,
+     "endFrame": 7015,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 6829,
+     "endFrame": 7015,
+     "expr": "worry"
+    }
+   ],
+   "note": "Kuddus: 'ভাবির চিকিৎসা আগে করেন' (L43)",
+   "actions": {
+    "majid_young": "worry"
+   },
+   "fx": []
   },
   {
-   "id": "S021",
+   "id": "N021",
    "bg": "home_ext",
    "startFrame": 7120,
-   "endFrame": 7378,
+   "endFrame": 7548,
    "chars": [
     [
      "majid_young",
@@ -1068,72 +1305,67 @@
    },
    "bubbles": [
     {
+     "char": "majid_young",
      "text": "কুদ্দুস, এই ঋণ আমি কোনোদিন ভুলব না।",
-     "from": "left",
-     "char": "majid_young",
-     "startFrame": 7197,
-     "endFrame": 7273
-    }
-   ],
-   "mouths": [
+     "startFrame": 7188,
+     "endFrame": 7289,
+     "from": "left"
+    },
     {
      "char": "majid_young",
-     "startFrame": 7197,
-     "endFrame": 7273
-    }
-   ],
-   "note": "Majid silent then promise (L46)"
-  },
-  {
-   "id": "S022",
-   "bg": "home_ext",
-   "startFrame": 7378,
-   "endFrame": 7558,
-   "chars": [
-    [
-     "kuddus",
-     900,
-     950,
-     1.0,
-     "calm",
-     "right",
-     "gesture"
-    ],
-    [
-     "majid_young",
-     1400,
-     950,
-     0.95,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "এইসব কথা কইয়েন না ভাই। আমার বিপদে আপনিও তো থাকবেন।",
-     "from": "right",
-     "char": "majid_young",
-     "startFrame": 7288,
-     "endFrame": 7453
+     "startFrame": 7279,
+     "endFrame": 7470,
+     "from": "left"
     }
    ],
    "mouths": [
+    {
+     "char": "majid_young",
+     "startFrame": 7197,
+     "endFrame": 7273
+    },
     {
      "char": "majid_young",
      "startFrame": 7288,
      "endFrame": 7453
     }
    ],
-   "note": "Kuddus smiles: 'আমার বিপদে আপনিও তো থাকবেন' (L48)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 7197,
+     "endFrame": 7273,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 7197,
+     "endFrame": 7273,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 7288,
+     "endFrame": 7453,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 7288,
+     "endFrame": 7453,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid silent then promise (L46)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S023",
+   "id": "N022",
    "bg": "home_int",
-   "startFrame": 7558,
-   "endFrame": 7734,
+   "startFrame": 7548,
+   "endFrame": 7738,
    "chars": [
     [
      "amena",
@@ -1158,12 +1390,49 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Amena recovers gradually"
+   "exprAt": [],
+   "note": "Amena recovers gradually",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S024",
+   "id": "N023",
+   "bg": "home_int",
+   "startFrame": 7738,
+   "endFrame": 7834,
+   "chars": [
+    [
+     "amena",
+     850,
+     920,
+     1.0,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_14",
+     1200,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Amena recovers gradually",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N024",
    "bg": "home_ext",
-   "startFrame": 7734,
+   "startFrame": 7834,
    "endFrame": 8022,
    "chars": [
     [
@@ -1189,13 +1458,18 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Majid avoids repayment topic; Kuddus never knocks for money"
+   "exprAt": [],
+   "note": "Majid avoids repayment topic; Kuddus never knocks for money",
+   "actions": {
+    "majid_young": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S025",
+   "id": "N025",
    "bg": "tea_shop",
    "startFrame": 8022,
-   "endFrame": 8330,
+   "endFrame": 8491,
    "chars": [
     [
      "kuddus",
@@ -1205,42 +1479,12 @@
      "neutral",
      "right",
      "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "মজিদ ভাই, আমারও একটু ট্যাহার দরকার। সময়মতো কিছু দিতে পারলে ভালো হয়।",
-     "from": "right",
-     "char": "majid_young",
-     "startFrame": 8082,
-     "endFrame": 8225
-    }
-   ],
-   "mouths": [],
-   "note": "Tea shop: gentle reminder (L54)"
-  },
-  {
-   "id": "S026",
-   "bg": "tea_shop",
-   "startFrame": 8330,
-   "endFrame": 8504,
-   "chars": [
-    [
-     "majid_young",
-     1200,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
     ],
     [
-     "kuddus",
-     780,
+     "majid_young",
+     1280,
      950,
-     0.95,
+     1.02,
      "neutral",
      "right",
      "idle"
@@ -1250,27 +1494,69 @@
    "props": {},
    "bubbles": [
     {
-     "text": "আরেকটু সময় দেন। ধানের টাকা উঠলেই দিমু।",
-     "from": "right",
      "char": "majid_young",
-     "startFrame": 8266,
-     "endFrame": 8399
+     "text": "মজিদ ভাই, আমারও একটু ট্যাহার দরকার। সময়মতো কিছু দিতে পারলে ভালো হয়।",
+     "startFrame": 8073,
+     "endFrame": 8242,
+     "from": "right"
+    },
+    {
+     "char": "majid_young",
+     "text": "আরেকটু সময় দেন। ধানের টাকা উঠলেই দিমু।",
+     "startFrame": 8257,
+     "endFrame": 8416,
+     "from": "right"
     }
    ],
    "mouths": [
+    {
+     "char": "majid_young",
+     "startFrame": 8082,
+     "endFrame": 8225
+    },
     {
      "char": "majid_young",
      "startFrame": 8266,
      "endFrame": 8399
     }
    ],
-   "note": "Majid: 'ধানের টাকা উঠলেই দিমু' (L56)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 8082,
+     "endFrame": 8225,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 8082,
+     "endFrame": 8225,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 8266,
+     "endFrame": 8399,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 8266,
+     "endFrame": 8399,
+     "expr": "worry"
+    }
+   ],
+   "note": "Tea shop: gentle reminder (L54)",
+   "actions": {
+    "kuddus": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S027",
+   "id": "N026",
    "bg": "tea_shop",
-   "startFrame": 8504,
-   "endFrame": 8700,
+   "startFrame": 8491,
+   "endFrame": 8595,
    "chars": [
     [
      "kuddus",
@@ -1286,13 +1572,18 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "More time passes; Kuddus leaves for Dhaka"
+   "exprAt": [],
+   "note": "More time passes; Kuddus leaves for Dhaka",
+   "actions": {
+    "kuddus": "walk"
+   },
+   "fx": []
   },
   {
-   "id": "S028",
+   "id": "N027",
    "bg": "land",
-   "startFrame": 8700,
-   "endFrame": 9345,
+   "startFrame": 8595,
+   "endFrame": 8700,
    "chars": [],
    "overlay": "vignette",
    "props": {
@@ -1301,12 +1592,33 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Land description: guava tree, bamboo fence, boundary stake (day)"
+   "exprAt": [],
+   "note": "Land description: guava tree, bamboo fence, boundary stake (day)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S029",
+   "id": "N028",
+   "bg": "land",
+   "startFrame": 8700,
+   "endFrame": 9240,
+   "chars": [],
+   "overlay": "vignette",
+   "props": {
+    "stake_old": true,
+    "guava": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Land description: guava tree, bamboo fence, boundary stake (day)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N029",
    "bg": "home_ext",
-   "startFrame": 9345,
+   "startFrame": 9240,
    "endFrame": 9537,
    "chars": [
     [
@@ -1332,11 +1644,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "মা, হারিকেনটা নিয়া আয় তো।",
-     "from": "left",
      "char": "majid_young",
-     "startFrame": 9353,
-     "endFrame": 9432
+     "text": "মা, হারিকেনটা নিয়া আয় তো।",
+     "startFrame": 9344,
+     "endFrame": 9449,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -1346,10 +1658,26 @@
      "endFrame": 9432
     }
    ],
-   "note": "Night: 'মা, হারিকেনটা নিয়া আয়' (L62)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 9353,
+     "endFrame": 9432,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_14",
+     "startFrame": 9353,
+     "endFrame": 9432,
+     "expr": "worry"
+    }
+   ],
+   "note": "Night: 'মা, হারিকেনটা নিয়া আয়' (L62)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S030",
+   "id": "N030",
    "bg": "night_land",
    "startFrame": 9537,
    "endFrame": 9796,
@@ -1379,48 +1707,55 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Dark outside; Nila follows with lantern; dog barks far"
+   "exprAt": [],
+   "note": "Dark outside; Nila follows with lantern; dog barks far",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S031",
+   "id": "N031",
    "bg": "night_land",
    "startFrame": 9796,
    "endFrame": 9954,
    "chars": [
     [
-     "majid_young",
-     960,
+     "nila_14",
+     780,
      950,
-     1.0,
-     "neutral",
+     1.05,
+     "worry",
      "right",
      "front"
-    ]
-   ],
-   "overlay": "night",
-   "props": {
-    "spade": true,
-    "stake_old": true
-   },
-   "bubbles": [],
-   "mouths": [],
-   "note": "Majid with spade at boundary"
-  },
-  {
-   "id": "S032",
-   "bg": "night_land",
-   "startFrame": 9954,
-   "endFrame": 10233,
-   "chars": [
+    ],
     [
      "majid_young",
-     1050,
+     1150,
      950,
      1.0,
      "neutral",
      "left",
      "front"
-    ],
+    ]
+   ],
+   "overlay": "night",
+   "props": {
+    "lantern_nila": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Dark outside; Nila follows with lantern; dog barks far",
+   "actions": {
+    "nila_14": "dig"
+   },
+   "fx": []
+  },
+  {
+   "id": "N032",
+   "bg": "night_land",
+   "startFrame": 9954,
+   "endFrame": 10437,
+   "chars": [
     [
      "nila_14",
      640,
@@ -1428,6 +1763,15 @@
      1.05,
      "worry",
      "right",
+     "front"
+    ],
+    [
+     "majid_young",
+     1050,
+     950,
+     1.0,
+     "neutral",
+     "left",
      "front"
     ]
    ],
@@ -1438,131 +1782,94 @@
    },
    "bubbles": [
     {
+     "char": "nila_14",
      "text": "আব্বা, খুঁটি তুলতাছেন ক্যান?",
-     "from": "left",
-     "char": "nila_14",
-     "startFrame": 10012,
-     "endFrame": 10128
-    }
-   ],
-   "mouths": [
+     "startFrame": 10003,
+     "endFrame": 10145,
+     "from": "left"
+    },
     {
-     "char": "nila_14",
-     "startFrame": 10012,
-     "endFrame": 10128
-    }
-   ],
-   "note": "Old stake lifted; Nila asks (L68)"
-  },
-  {
-   "id": "S033",
-   "bg": "night_land",
-   "startFrame": 10233,
-   "endFrame": 10390,
-   "chars": [
-    [
-     "majid_young",
-     1050,
-     950,
-     1.0,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_14",
-     640,
-     950,
-     1.05,
-     "worry",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "night",
-   "props": {
-    "stake_old": true
-   },
-   "bubbles": [
-    {
+     "char": "majid_young",
      "text": "আগের মাপ ঠিক হয় নাই। একটু সরাইয়া বসামু।",
-     "from": "right",
-     "char": "majid_young",
-     "startFrame": 10143,
-     "endFrame": 10285
-    }
-   ],
-   "mouths": [
+     "startFrame": 10134,
+     "endFrame": 10302,
+     "from": "right"
+    },
     {
-     "char": "majid_young",
-     "startFrame": 10143,
-     "endFrame": 10285
-    }
-   ],
-   "note": "Majid: 'আগের মাপ ঠিক হয় নাই' (L70)"
-  },
-  {
-   "id": "S034",
-   "bg": "night_land",
-   "startFrame": 10390,
-   "endFrame": 10468,
-   "chars": [
-    [
-     "nila_14",
-     640,
-     950,
-     1.05,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "majid_young",
-     1050,
-     950,
-     1.0,
-     "neutral",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "night",
-   "props": {
-    "stake_old": true
-   },
-   "bubbles": [
-    {
+     "char": "nila_14",
      "text": "কুদ্দুস চাচার জমি কমে যাইব না?",
-     "from": "left",
-     "char": "nila_14",
-     "startFrame": 10300,
-     "endFrame": 10363
+     "startFrame": 10291,
+     "endFrame": 10379,
+     "from": "left"
     }
    ],
    "mouths": [
+    {
+     "char": "nila_14",
+     "startFrame": 10012,
+     "endFrame": 10128
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 10143,
+     "endFrame": 10285
+    },
     {
      "char": "nila_14",
      "startFrame": 10300,
      "endFrame": 10363
     }
    ],
-   "note": "Nila: 'কুদ্দুস চাচার জমি কমে যাইব না?' (L72)"
+   "exprAt": [
+    {
+     "char": "nila_14",
+     "startFrame": 10012,
+     "endFrame": 10128,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 10012,
+     "endFrame": 10128,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 10143,
+     "endFrame": 10285,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_14",
+     "startFrame": 10143,
+     "endFrame": 10285,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_14",
+     "startFrame": 10300,
+     "endFrame": 10363,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 10300,
+     "endFrame": 10363,
+     "expr": "worry"
+    }
+   ],
+   "note": "Old stake lifted; Nila asks (L68)",
+   "actions": {
+    "nila_14": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S035",
+   "id": "N033",
    "bg": "night_land",
-   "startFrame": 10468,
-   "endFrame": 10722,
+   "startFrame": 10437,
+   "endFrame": 10733,
    "chars": [
-    [
-     "majid_young",
-     1050,
-     950,
-     1.0,
-     "angry",
-     "left",
-     "gesture"
-    ],
     [
      "nila_14",
      640,
@@ -1571,17 +1878,26 @@
      "sad",
      "right",
      "idle"
+    ],
+    [
+     "majid_young",
+     1050,
+     950,
+     1.0,
+     "angry",
+     "left",
+     "gesture"
     ]
    ],
    "overlay": "night",
    "props": {},
    "bubbles": [
     {
-     "text": "তুই এসব বুঝবি না। বড়দের জমির হিসাব বড়রা বুঝে।",
-     "from": "right",
      "char": "majid_young",
-     "startFrame": 10505,
-     "endFrame": 10617
+     "text": "তুই এসব বুঝবি না। বড়দের জমির হিসাব বড়রা বুঝে।",
+     "startFrame": 10496,
+     "endFrame": 10634,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -1591,13 +1907,31 @@
      "endFrame": 10617
     }
    ],
-   "note": "Father scolds (L75)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 10505,
+     "endFrame": 10617,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_14",
+     "startFrame": 10505,
+     "endFrame": 10617,
+     "expr": "worry"
+    }
+   ],
+   "note": "Father scolds (L75)",
+   "actions": {
+    "nila_14": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S036",
+   "id": "N034",
    "bg": "night_land",
-   "startFrame": 10722,
-   "endFrame": 11053,
+   "startFrame": 10733,
+   "endFrame": 10998,
    "chars": [
     [
      "majid_young",
@@ -1615,11 +1949,11 @@
    },
    "bubbles": [
     {
-     "text": "সত্তর হাজার ট্যাহা... আর কত দিন?",
-     "from": "right",
      "char": "majid_young",
-     "startFrame": 10886,
-     "endFrame": 10948
+     "text": "সত্তর হাজার ট্যাহা... আর কত দিন?",
+     "startFrame": 10877,
+     "endFrame": 10965,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -1629,35 +1963,50 @@
      "endFrame": 10948
     }
    ],
-   "note": "Stake re-planted few hands away; monologue (L79) — spotlight on him"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 10886,
+     "endFrame": 10948,
+     "expr": "worry"
+    }
+   ],
+   "note": "Stake re-planted few hands away; monologue (L79) — spotlight on him",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S037",
-   "bg": "spotlight",
-   "startFrame": 11053,
-   "endFrame": 11330,
+   "id": "N035",
+   "bg": "night_land",
+   "startFrame": 10998,
+   "endFrame": 11225,
    "chars": [
     [
-     "nila_14",
+     "majid_young",
      960,
-     1000,
-     1.12,
-     "worry",
+     950,
+     1.0,
+     "sad",
      "right",
      "front"
     ]
    ],
-   "overlay": "spotlight",
-   "props": {},
+   "overlay": "night",
+   "props": {
+    "stake_new_pos": true
+   },
    "bubbles": [],
    "mouths": [],
-   "note": "Nila heard but didn't understand — emotional insert"
+   "exprAt": [],
+   "note": "Stake re-planted few hands away; monologue (L79) — spotlight on him",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S038",
+   "id": "N036",
    "bg": "home_int",
-   "startFrame": 11330,
-   "endFrame": 11607,
+   "startFrame": 11225,
+   "endFrame": 11577,
    "chars": [
     [
      "amena",
@@ -1682,18 +2031,18 @@
    "props": {},
    "bubbles": [
     {
-     "text": "রাতে বাইরে এত শব্দ করছিলা কেন?",
-     "from": "left",
      "char": "amena",
-     "startFrame": 11299,
-     "endFrame": 11372
+     "text": "রাতে বাইরে এত শব্দ করছিলা কেন?",
+     "startFrame": 11290,
+     "endFrame": 11388,
+     "from": "left"
     },
     {
-     "text": "জমির মাপ ঠিক করলাম। আগে ভুল ছিল।",
-     "from": "right",
      "char": "majid_young",
-     "startFrame": 11387,
-     "endFrame": 11502
+     "text": "জমির মাপ ঠিক করলাম। আগে ভুল ছিল।",
+     "startFrame": 11378,
+     "endFrame": 11519,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -1708,12 +2057,94 @@
      "endFrame": 11502
     }
    ],
-   "note": "Morning after: mother asks (L83), Majid deflects (L85)"
+   "exprAt": [
+    {
+     "char": "amena",
+     "startFrame": 11299,
+     "endFrame": 11372,
+     "expr": "shock"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 11299,
+     "endFrame": 11372,
+     "expr": "shock"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 11387,
+     "endFrame": 11502,
+     "expr": "neutral"
+    },
+    {
+     "char": "amena",
+     "startFrame": 11387,
+     "endFrame": 11502,
+     "expr": "worry"
+    }
+   ],
+   "note": "Morning after: mother asks (L83), Majid deflects (L85)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S039",
+   "id": "N037",
    "bg": "land",
-   "startFrame": 11607,
+   "startFrame": 11577,
+   "endFrame": 11723,
+   "chars": [
+    [
+     "shahin",
+     900,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "cowshed": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Cowshed built on the moved land; boundary normalized",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N038",
+   "bg": "land",
+   "startFrame": 11723,
+   "endFrame": 11866,
+   "chars": [
+    [
+     "shahin",
+     900,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "cowshed": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Cowshed built on the moved land; boundary normalized",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N039",
+   "bg": "land",
+   "startFrame": 11866,
    "endFrame": 11971,
    "chars": [
     [
@@ -1732,10 +2163,13 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Cowshed built on the moved land; boundary normalized"
+   "exprAt": [],
+   "note": "Cowshed built on the moved land; boundary normalized",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S040",
+   "id": "N040",
    "bg": "land",
    "startFrame": 11971,
    "endFrame": 12282,
@@ -1748,106 +2182,71 @@
      "worry",
      "right",
      "front"
+    ],
+    [
+     "majid_present",
+     1560,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
     ]
    ],
    "overlay": "vignette",
    "props": {
-    "stake_gone": true
+    "stake_gone": true,
+    "spade": true
    },
-   "bubbles": [],
-   "mouths": [],
-   "note": "Kuddus returns; stake missing from old spot"
-  },
-  {
-   "id": "S041",
-   "bg": "home_ext",
-   "startFrame": 12282,
-   "endFrame": 12423,
-   "chars": [
-    [
-     "kuddus",
-     700,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "majid_young",
-     1250,
-     950,
-     1.0,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "মজিদ ভাই, জমির দাগটা একটু সরছে মনে হয়।",
-     "from": "right",
+     "startFrame": 12168,
+     "endFrame": 12272,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 12177,
      "endFrame": 12255
     }
    ],
-   "mouths": [],
-   "note": "Kuddus: 'জমির দাগটা সরছে' (L92); Majid sorting paddy"
-  },
-  {
-   "id": "S042",
-   "bg": "home_ext",
-   "startFrame": 12423,
-   "endFrame": 12627,
-   "chars": [
-    [
-     "majid_young",
-     1000,
-     950,
-     1.0,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "kuddus",
-     620,
-     950,
-     0.95,
-     "worry",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+   "exprAt": [
     {
-     "text": "আপনে ভুল দেখতাছেন। আগের মাপেই আছে।",
-     "from": "right",
      "char": "majid_present",
-     "startFrame": 12414,
-     "endFrame": 12522
+     "startFrame": 12177,
+     "endFrame": 12255,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 12177,
+     "endFrame": 12255,
+     "expr": "worry"
     }
    ],
-   "mouths": [],
-   "note": "Majid: 'আপনে ভুল দেখতাছেন' (L95)"
+   "note": "Kuddus returns; stake missing from old spot",
+   "actions": {
+    "kuddus": "dig",
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S043",
+   "id": "N041",
    "bg": "home_ext",
-   "startFrame": 12627,
-   "endFrame": 12970,
+   "startFrame": 12282,
+   "endFrame": 13216,
    "chars": [
     [
      "kuddus",
      700,
      950,
      1.0,
-     "sad",
+     "worry",
      "right",
      "front"
     ],
@@ -1855,69 +2254,210 @@
      "majid_young",
      1250,
      950,
-     0.95,
-     "angry",
+     1.0,
+     "neutral",
      "left",
-     "idle"
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [
     {
+     "char": "majid_young",
+     "text": "আপনে ভুল দেখতাছেন। আগের মাপেই আছে।",
+     "startFrame": 12405,
+     "endFrame": 12538,
+     "from": "right"
+    },
+    {
+     "char": "majid_young",
      "text": "আমি যাওয়ার আগে নিজের হাতে খুঁটি পুঁতছিলাম। জায়গাটা আমার মনে আছে।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 12596,
-     "endFrame": 12865
+     "startFrame": 12587,
+     "endFrame": 12882,
+     "from": "right"
+    },
+    {
+     "char": "majid_young",
+     "text": "এতদিন পর আইসা জমি নিয়া সন্দেহ করতাছেন কেন? আমিও তো জমির মালিক। নিজের জমির মাপ কি আমি বুঝি না?",
+     "startFrame": 12871,
+     "endFrame": 13165,
+     "from": "right"
     }
    ],
-   "mouths": [],
-   "note": "Kuddus: 'নিজের হাতে খুঁটি পুঁতছিলাম' (L97)"
-  },
-  {
-   "id": "S044",
-   "bg": "home_ext",
-   "startFrame": 12970,
-   "endFrame": 13253,
-   "chars": [
-    [
-     "majid_young",
-     1000,
-     950,
-     1.0,
-     "angry",
-     "left",
-     "gesture"
-    ],
-    [
-     "kuddus",
-     620,
-     950,
-     0.95,
-     "worry",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+   "mouths": [
     {
-     "text": "এতদিন পর আইসা জমি নিয়া সন্দেহ করতাছেন কেন? আমিও তো জমির মালিক। নিজের জমির মাপ কি আমি বুঝি না?",
-     "from": "right",
-     "char": "majid_present",
+     "char": "majid_young",
+     "startFrame": 12414,
+     "endFrame": 12522
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 12596,
+     "endFrame": 12865
+    },
+    {
+     "char": "majid_young",
      "startFrame": 12880,
      "endFrame": 13148
     }
    ],
-   "mouths": [],
-   "note": "Majid irritated (L99)"
+   "exprAt": [
+    {
+     "char": "majid_young",
+     "startFrame": 12414,
+     "endFrame": 12522,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 12414,
+     "endFrame": 12522,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 12596,
+     "endFrame": 12865,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 12596,
+     "endFrame": 12865,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_young",
+     "startFrame": 12880,
+     "endFrame": 13148,
+     "expr": "shock"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 12880,
+     "endFrame": 13148,
+     "expr": "shock"
+    }
+   ],
+   "note": "Kuddus: 'জমির দাগটা সরছে' (L92); Majid sorting paddy",
+   "actions": {
+    "kuddus": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S045",
+   "id": "N042",
    "bg": "home_ext",
-   "startFrame": 13253,
+   "startFrame": 13216,
+   "endFrame": 13306,
+   "chars": [
+    [
+     "kuddus",
+     780,
+     950,
+     0.95,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_young",
+     1300,
+     950,
+     0.9,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Weeks pass; amin proposal refused; friendship restraint",
+   "actions": {
+    "kuddus": "point"
+   },
+   "fx": []
+  },
+  {
+   "id": "N043",
+   "bg": "home_ext",
+   "startFrame": 13306,
+   "endFrame": 13378,
+   "chars": [
+    [
+     "kuddus",
+     780,
+     950,
+     0.95,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_young",
+     1300,
+     950,
+     0.9,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Weeks pass; amin proposal refused; friendship restraint",
+   "actions": {
+    "kuddus": "point"
+   },
+   "fx": []
+  },
+  {
+   "id": "N044",
+   "bg": "home_ext",
+   "startFrame": 13378,
+   "endFrame": 13508,
+   "chars": [
+    [
+     "kuddus",
+     780,
+     950,
+     0.95,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_young",
+     1300,
+     950,
+     0.9,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Weeks pass; amin proposal refused; friendship restraint",
+   "actions": {
+    "kuddus": "point"
+   },
+   "fx": []
+  },
+  {
+   "id": "N045",
+   "bg": "home_ext",
+   "startFrame": 13508,
    "endFrame": 13851,
    "chars": [
     [
@@ -1943,14 +2483,28 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Weeks pass; amin proposal refused; friendship restraint"
+   "exprAt": [],
+   "note": "Weeks pass; amin proposal refused; friendship restraint",
+   "actions": {
+    "kuddus": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S046",
+   "id": "N046",
    "bg": "kuddus_home",
    "startFrame": 13851,
    "endFrame": 14729,
    "chars": [
+    [
+     "majid_present",
+     520,
+     950,
+     1.0,
+     "shock",
+     "left",
+     "idle"
+    ],
     [
      "rowshan",
      700,
@@ -1974,31 +2528,66 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "জমিটা না হয় মাপজোখ করাইলেই হয়। এত কথা বাড়াইতেছ কেন?",
-     "from": "right",
+     "startFrame": 14179,
+     "endFrame": 14303,
+     "from": "left"
+    },
+    {
+     "char": "kuddus",
+     "text": "মাপজোখ করাইতে তো আমার আপত্তি নাই। কিন্তু যার সঙ্গে বন্ধুত্ব ছিল, সেই যদি আমার দিকে তাকাইয়া কয় আমি মিথ্যা বলতেছি, তখন আর কী কইব?",
+     "startFrame": 14293,
+     "endFrame": 14640,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 14188,
      "endFrame": 14287
     },
     {
-     "text": "মাপজোখ করাইতে তো আমার আপত্তি নাই। কিন্তু যার সঙ্গে বন্ধুত্ব ছিল, সেই যদি আমার দিকে তাকাইয়া কয় আমি মিথ্যা বলতেছি, তখন আর কী কইব?",
-     "from": "right",
      "char": "kuddus",
      "startFrame": 14302,
      "endFrame": 14624
     }
    ],
-   "mouths": [
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 14188,
+     "endFrame": 14287,
+     "expr": "shock"
+    },
+    {
+     "char": "rowshan",
+     "startFrame": 14188,
+     "endFrame": 14287,
+     "expr": "shock"
+    },
     {
      "char": "kuddus",
      "startFrame": 14302,
-     "endFrame": 14624
+     "endFrame": 14624,
+     "expr": "angry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 14302,
+     "endFrame": 14624,
+     "expr": "sad"
     }
    ],
-   "note": "Rowshan advises (L107); Kuddus hurt reply (L109)"
+   "note": "Rowshan advises (L107); Kuddus hurt reply (L109)",
+   "actions": {
+    "kuddus": "walk"
+   },
+   "fx": []
   },
   {
-   "id": "S047",
+   "id": "N047",
    "bg": "kuddus_home",
    "startFrame": 14729,
    "endFrame": 15162,
@@ -2017,10 +2606,13 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Back to Dhaka; elders fail; friendship silence"
+   "exprAt": [],
+   "note": "Back to Dhaka; elders fail; friendship silence",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S048",
+   "id": "N048",
    "bg": "land",
    "startFrame": 15162,
    "endFrame": 16039,
@@ -2041,10 +2633,15 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Hardships; Shahin builds bigger cowshed, unaware of dispute"
+   "exprAt": [],
+   "note": "Hardships; Shahin builds bigger cowshed, unaware of dispute",
+   "actions": {
+    "shahin": "walk"
+   },
+   "fx": []
   },
   {
-   "id": "S049",
+   "id": "N049",
    "bg": "tea_shop",
    "startFrame": 16039,
    "endFrame": 16334,
@@ -2072,10 +2669,13 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Nila marries; Shafik's small shop"
+   "exprAt": [],
+   "note": "Nila marries; Shafik's small shop",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S050",
+   "id": "N050",
    "bg": "land",
    "startFrame": 16334,
    "endFrame": 16946,
@@ -2096,13 +2696,16 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Visits father; cowshed bigger; memory of that night persists"
+   "exprAt": [],
+   "note": "Visits father; cowshed bigger; memory of that night persists",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S051",
+   "id": "N051",
    "bg": "tea_shop",
    "startFrame": 16946,
-   "endFrame": 17395,
+   "endFrame": 17470,
    "chars": [
     [
      "rowshan",
@@ -2125,14 +2728,116 @@
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [],
-   "mouths": [],
-   "note": "Rowshan finds Nila at market; cataract surgery needed"
+   "bubbles": [
+    {
+     "char": "nila_present",
+     "text": "মা, তোর আব্বা কেমন আছে?",
+     "startFrame": 17281,
+     "endFrame": 17321,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "ভালো আছে চাচি।",
+     "startFrame": 17311,
+     "endFrame": 17403,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "তুই ভালো আছিস?",
+     "startFrame": 17377,
+     "endFrame": 17418,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "জ্বি।",
+     "startFrame": 17392,
+     "endFrame": 17433,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
+     "char": "nila_present",
+     "startFrame": 17290,
+     "endFrame": 17305
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17320,
+     "endFrame": 17386
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17386,
+     "endFrame": 17401
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17401,
+     "endFrame": 17416
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 17290,
+     "endFrame": 17305,
+     "expr": "worry"
+    },
+    {
+     "char": "rowshan",
+     "startFrame": 17290,
+     "endFrame": 17305,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17320,
+     "endFrame": 17386,
+     "expr": "neutral"
+    },
+    {
+     "char": "rowshan",
+     "startFrame": 17320,
+     "endFrame": 17386,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17386,
+     "endFrame": 17401,
+     "expr": "worry"
+    },
+    {
+     "char": "rowshan",
+     "startFrame": 17386,
+     "endFrame": 17401,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 17401,
+     "endFrame": 17416,
+     "expr": "neutral"
+    },
+    {
+     "char": "rowshan",
+     "startFrame": 17401,
+     "endFrame": 17416,
+     "expr": "worry"
+    }
+   ],
+   "note": "Rowshan finds Nila at market; cataract surgery needed",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S052",
+   "id": "N052",
    "bg": "tea_shop",
-   "startFrame": 17395,
+   "startFrame": 17470,
    "endFrame": 17521,
    "chars": [
     [
@@ -2156,72 +2861,34 @@
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "মা, তোর আব্বা কেমন আছে?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 17290,
-     "endFrame": 17305
-    },
-    {
-     "text": "ভালো আছে চাচি।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 17320,
-     "endFrame": 17386
-    },
-    {
-     "text": "তুই ভালো আছিস?",
-     "from": "left",
-     "char": "rowshan",
-     "startFrame": 17386,
-     "endFrame": 17401
-    },
-    {
-     "text": "জ্বি।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 17401,
-     "endFrame": 17416
-    }
-   ],
-   "mouths": [
-    {
-     "char": "nila_present",
-     "startFrame": 17290,
-     "endFrame": 17305
-    },
-    {
-     "char": "nila_present",
-     "startFrame": 17320,
-     "endFrame": 17386
-    },
-    {
-     "char": "rowshan",
-     "startFrame": 17386,
-     "endFrame": 17401
-    },
-    {
-     "char": "nila_present",
-     "startFrame": 17401,
-     "endFrame": 17416
-    }
-   ],
-   "note": "Greeting exchange (L129/131/132/133)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Rowshan finds Nila at market; cataract surgery needed",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S053",
-   "bg": "tea_shop",
+   "id": "N053",
+   "bg": "nila_room",
    "startFrame": 17521,
-   "endFrame": 18139,
+   "endFrame": 20217,
    "chars": [
     [
-     "rowshan",
-     800,
-     945,
+     "majid_present",
+     520,
+     950,
      1.0,
-     "sad",
+     "neutral",
+     "left",
+     "idle"
+    ],
+    [
+     "shafik",
+     700,
+     950,
+     1.0,
+     "calm",
      "right",
      "front"
     ],
@@ -2239,135 +2906,80 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "তোর চাচার সঙ্গে তোর আব্বার জমির ঝামেলাটা আবার উঠছে। আমরা আর পারতেছি না মা। জমিটুকু বিক্রি করতে পারলে আমার চোখের চিকিৎসাটা হইত।",
-     "from": "right",
+     "startFrame": 17552,
+     "endFrame": 18051,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "আমি তোকে কিছু বলতে আসি নাই। তুই তোর আব্বার মাইয়া। আব্বার কথাই শুনবি, এইটাই স্বাভাবিক। শুধু একটা কথা মনে রাখিস, আমার চিকিৎসার টাকা দরকার ঠিকই, কিন্তু মিথ্যা কথা বলে কারও জমি নিতে চাই না।",
+     "startFrame": 18079,
+     "endFrame": 18696,
+     "from": "left"
+    },
+    {
+     "char": "shafik",
+     "text": "কী হইছে? মন খারাপ?",
+     "startFrame": 18857,
+     "endFrame": 18928,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "একটা কথা জিগাই?",
+     "startFrame": 18966,
+     "endFrame": 19007,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "জিগাও।",
+     "startFrame": 18981,
+     "endFrame": 19022,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "নিজের বাবার ভুল জানা থাকলে, সেইটা কি অন্য মানুষের কাছে বলা উচিত?",
+     "startFrame": 18996,
+     "endFrame": 19280,
+     "from": "right"
+    },
+    {
+     "char": "shafik",
+     "text": "তোমার আব্বা কী ভুল করছে, আমি জানি না। কিন্তু তুমি যদি নিজে নিশ্চিত না হও, তাহলে কিছু কইও না। আর নিশ্চিত হইয়া যদি কিছু জানো, তখন কী করবে, সেই সিদ্ধান্ত তোমাকেই নিতে হবে।",
+     "startFrame": 19328,
+     "endFrame": 19890,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "তুমি হলে কী করতে?",
+     "startFrame": 19911,
+     "endFrame": 20013,
+     "from": "right"
+    },
+    {
+     "char": "shafik",
+     "text": "আমি হলে হয়তো ভয় পেতাম। তবে তোমাকে মিথ্যা বলতে বলতাম না।",
+     "startFrame": 20002,
+     "endFrame": 20175,
+     "from": "left"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 17561,
      "endFrame": 18034
-    }
-   ],
-   "mouths": [],
-   "note": "Silence; Rowshan: 'আমরা আর পারতেছি না মা' (L136)"
-  },
-  {
-   "id": "S054",
-   "bg": "tea_shop",
-   "startFrame": 18139,
-   "endFrame": 18785,
-   "chars": [
-    [
-     "rowshan",
-     800,
-     945,
-     1.0,
-     "calm",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1250,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+    },
     {
-     "text": "আমি তোকে কিছু বলতে আসি নাই। তুই তোর আব্বার মাইয়া। আব্বার কথাই শুনবি, এইটাই স্বাভাবিক। শুধু একটা কথা মনে রাখিস, আমার চিকিৎসার টাকা দরকার ঠিকই, কিন্তু মিথ্যা কথা বলে কারও জমি নিতে চাই না।",
-     "from": "right",
      "char": "majid_present",
      "startFrame": 18088,
      "endFrame": 18680
-    }
-   ],
-   "mouths": [],
-   "note": "Rowshan's dignity: 'মিথ্যা কথা বলে কারও জমি নিতে চাই না' (L139)"
-  },
-  {
-   "id": "S055",
-   "bg": "tea_shop",
-   "startFrame": 18785,
-   "endFrame": 18956,
-   "chars": [
-    [
-     "nila_present",
-     960,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [],
-   "mouths": [],
-   "note": "Rowshan leaves; Nila stands; silent evening"
-  },
-  {
-   "id": "S056",
-   "bg": "nila_room",
-   "startFrame": 18956,
-   "endFrame": 19369,
-   "chars": [
-    [
-     "shafik",
-     700,
-     950,
-     1.0,
-     "neutral",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1250,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "কী হইছে? মন খারাপ?",
-     "from": "left",
-     "char": "shafik",
-     "startFrame": 18866,
-     "endFrame": 18912
     },
-    {
-     "text": "একটা কথা জিগাই?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 18975,
-     "endFrame": 18990
-    },
-    {
-     "text": "জিগাও।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 18990,
-     "endFrame": 19005
-    },
-    {
-     "text": "নিজের বাবার ভুল জানা থাকলে, সেইটা কি অন্য মানুষের কাছে বলা উচিত?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 19005,
-     "endFrame": 19264
-    }
-   ],
-   "mouths": [
     {
      "char": "shafik",
      "startFrame": 18866,
@@ -2387,15 +2999,145 @@
      "char": "nila_present",
      "startFrame": 19005,
      "endFrame": 19264
+    },
+    {
+     "char": "shafik",
+     "startFrame": 19336,
+     "endFrame": 19874
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 19920,
+     "endFrame": 19996
+    },
+    {
+     "char": "shafik",
+     "startFrame": 20011,
+     "endFrame": 20159
     }
    ],
-   "note": "Night talk with Shafik (L144/146/147/148)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 17561,
+     "endFrame": 18034,
+     "expr": "neutral"
+    },
+    {
+     "char": "shafik",
+     "startFrame": 17561,
+     "endFrame": 18034,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 18088,
+     "endFrame": 18680,
+     "expr": "angry"
+    },
+    {
+     "char": "shafik",
+     "startFrame": 18088,
+     "endFrame": 18680,
+     "expr": "sad"
+    },
+    {
+     "char": "shafik",
+     "startFrame": 18866,
+     "endFrame": 18912,
+     "expr": "sad"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 18866,
+     "endFrame": 18912,
+     "expr": "sad"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 18975,
+     "endFrame": 18990,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 18975,
+     "endFrame": 18990,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 18990,
+     "endFrame": 19005,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 18990,
+     "endFrame": 19005,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 19005,
+     "endFrame": 19264,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 19005,
+     "endFrame": 19264,
+     "expr": "worry"
+    },
+    {
+     "char": "shafik",
+     "startFrame": 19336,
+     "endFrame": 19874,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 19336,
+     "endFrame": 19874,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 19920,
+     "endFrame": 19996,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 19920,
+     "endFrame": 19996,
+     "expr": "worry"
+    },
+    {
+     "char": "shafik",
+     "startFrame": 20011,
+     "endFrame": 20159,
+     "expr": "angry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 20011,
+     "endFrame": 20159,
+     "expr": "sad"
+    }
+   ],
+   "note": "Shafik's measured counsel (L151/153/155)",
+   "actions": {
+    "majid_present": "walk",
+    "shafik": "worry"
+   },
+   "fx": []
   },
   {
-   "id": "S057",
+   "id": "N054",
    "bg": "nila_room",
-   "startFrame": 19369,
-   "endFrame": 20264,
+   "startFrame": 20217,
+   "endFrame": 20322,
    "chars": [
     [
      "shafik",
@@ -2418,75 +3160,18 @@
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "তোমার আব্বা কী ভুল করছে, আমি জানি না। কিন্তু তুমি যদি নিজে নিশ্চিত না হও, তাহলে কিছু কইও না। আর নিশ্চিত হইয়া যদি কিছু জানো, তখন কী করবে, সেই সিদ্ধান্ত তোমাকেই নিতে হবে।",
-     "from": "left",
-     "char": "shafik",
-     "startFrame": 19336,
-     "endFrame": 19874
-    },
-    {
-     "text": "তুমি হলে কী করতে?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 19920,
-     "endFrame": 19996
-    },
-    {
-     "text": "আমি হলে হয়তো ভয় পেতাম। তবে তোমাকে মিথ্যা বলতে বলতাম না।",
-     "from": "left",
-     "char": "shafik",
-     "startFrame": 20011,
-     "endFrame": 20159
-    }
-   ],
-   "mouths": [
-    {
-     "char": "shafik",
-     "startFrame": 19336,
-     "endFrame": 19874
-    },
-    {
-     "char": "nila_present",
-     "startFrame": 19920,
-     "endFrame": 19996
-    },
-    {
-     "char": "shafik",
-     "startFrame": 20011,
-     "endFrame": 20159
-    }
-   ],
-   "note": "Shafik's measured counsel (L151/153/155)"
-  },
-  {
-   "id": "S058",
-   "bg": "nila_room",
-   "startFrame": 20264,
-   "endFrame": 20427,
-   "chars": [
-    [
-     "nila_present",
-     960,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "No more discussion that night"
+   "exprAt": [],
+   "note": "Shafik's measured counsel (L151/153/155)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S059",
+   "id": "N055",
    "bg": "nila_room",
-   "startFrame": 20427,
-   "endFrame": 20866,
+   "startFrame": 20322,
+   "endFrame": 20811,
    "chars": [
     [
      "nila_present",
@@ -2496,6 +3181,15 @@
      "neutral",
      "right",
      "front"
+    ],
+    [
+     "majid_present",
+     1280,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
     ]
    ],
    "overlay": "night",
@@ -2504,35 +3198,118 @@
    },
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "মা, কাল তোকে ডাকতে পারে।",
-     "from": "left",
+     "startFrame": 20467,
+     "endFrame": 20600,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "জানি আব্বা।",
+     "startFrame": 20574,
+     "endFrame": 20615,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "দেখ, তুই তখন ছোট ছিলি। এত পুরোনো ঘটনা মানুষের মনে ঠিক থাকে না।",
+     "startFrame": 20589,
+     "endFrame": 20778,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 20476,
      "endFrame": 20583
     },
     {
-     "text": "জানি আব্বা।",
-     "from": "left",
      "char": "majid_present",
      "startFrame": 20583,
      "endFrame": 20598
     },
     {
-     "text": "দেখ, তুই তখন ছোট ছিলি। এত পুরোনো ঘটনা মানুষের মনে ঠিক থাকে না।",
-     "from": "left",
      "char": "majid_present",
      "startFrame": 20598,
      "endFrame": 20761
     }
    ],
-   "mouths": [],
-   "note": "Majid calls night before tribunal (L158/159/160)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 20476,
+     "endFrame": 20583,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 20476,
+     "endFrame": 20583,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 20583,
+     "endFrame": 20598,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 20583,
+     "endFrame": 20598,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 20598,
+     "endFrame": 20761,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 20598,
+     "endFrame": 20761,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid calls night before tribunal (L158/159/160)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S060",
+   "id": "N056",
    "bg": "nila_room",
-   "startFrame": 20866,
-   "endFrame": 21540,
+   "startFrame": 20811,
+   "endFrame": 20867,
+   "chars": [
+    [
+     "nila_present",
+     960,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "front"
+    ]
+   ],
+   "overlay": "night",
+   "props": {
+    "phone": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid calls night before tribunal (L158/159/160)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N057",
+   "bg": "nila_room",
+   "startFrame": 20867,
+   "endFrame": 21495,
    "chars": [
     [
      "nila_present",
@@ -2542,92 +3319,10 @@
      "sad",
      "right",
      "front"
-    ]
-   ],
-   "overlay": "night",
-   "props": {
-    "phone": true
-   },
-   "bubbles": [
-    {
-     "text": "আমি তোর মায়ের চিকিৎসা করাইছি। সেই সময় কুদ্দুসের কাছে টাকা ধার নিছিলাম। আমার কত কষ্ট গেছে, তুই তো জানস।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 20909,
-     "endFrame": 21253
-    },
-    {
-     "text": "জানি আব্বা।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 21253,
-     "endFrame": 21268
-    },
-    {
-     "text": "আমি কি কোনোদিন তোদের খাওন পরনের অভাব রাখছি?",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 21268,
-     "endFrame": 21435
-    }
-   ],
-   "mouths": [],
-   "note": "Majid's justification (L163), Nila 'জানি আব্বা' (L164), L165"
-  },
-  {
-   "id": "S061",
-   "bg": "nila_room",
-   "startFrame": 21540,
-   "endFrame": 22139,
-   "chars": [
+    ],
     [
-     "nila_present",
-     960,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "front"
-    ]
-   ],
-   "overlay": "night",
-   "props": {
-    "phone": true
-   },
-   "bubbles": [
-    {
-     "text": "ওই জমির একটু অংশ যদি আমার কাছে থাকে, তাতে এমন কী ক্ষতি? কুদ্দুসেরও তো জমি আছে। তাছাড়া আমি কি বিনা কারণে নিছি?",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 21603,
-     "endFrame": 21908
-    },
-    {
-     "text": "কুদ্দুস চাচা কি জানতেন আপনি খুঁটি সরাইবেন?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 21923,
-     "endFrame": 22034
-    }
-   ],
-   "mouths": [
-    {
-     "char": "nila_present",
-     "startFrame": 21923,
-     "endFrame": 22034
-    }
-   ],
-   "note": "Majid's logic (L168); Nila's soft question (L170)"
-  },
-  {
-   "id": "S062",
-   "bg": "nila_room",
-   "startFrame": 22139,
-   "endFrame": 22478,
-   "chars": [
-    [
-     "nila_present",
-     960,
+     "majid_present",
+     1280,
      950,
      1.0,
      "sad",
@@ -2641,41 +3336,291 @@
    },
    "bubbles": [
     {
+     "char": "majid_present",
+     "text": "আমি তোর মায়ের চিকিৎসা করাইছি। সেই সময় কুদ্দুসের কাছে টাকা ধার নিছিলাম। আমার কত কষ্ট গেছে, তুই তো জানস।",
+     "startFrame": 20900,
+     "endFrame": 21269,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "জানি আব্বা।",
+     "startFrame": 21244,
+     "endFrame": 21284,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "আমি কি কোনোদিন তোদের খাওন পরনের অভাব রাখছি?",
+     "startFrame": 21259,
+     "endFrame": 21451,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 20909,
+     "endFrame": 21253
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 21253,
+     "endFrame": 21268
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 21268,
+     "endFrame": 21435
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 20909,
+     "endFrame": 21253,
+     "expr": "sad"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 20909,
+     "endFrame": 21253,
+     "expr": "sad"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 21253,
+     "endFrame": 21268,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 21253,
+     "endFrame": 21268,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 21268,
+     "endFrame": 21435,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 21268,
+     "endFrame": 21435,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid's justification (L163), Nila 'জানি আব্বা' (L164), L165",
+   "actions": {
+    "nila_present": "tea"
+   },
+   "fx": []
+  },
+  {
+   "id": "N058",
+   "bg": "nila_room",
+   "startFrame": 21495,
+   "endFrame": 22122,
+   "chars": [
+    [
+     "nila_present",
+     960,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "front"
+    ],
+    [
+     "majid_present",
+     1280,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "night",
+   "props": {
+    "phone": true
+   },
+   "bubbles": [
+    {
+     "char": "majid_present",
+     "text": "ওই জমির একটু অংশ যদি আমার কাছে থাকে, তাতে এমন কী ক্ষতি? কুদ্দুসেরও তো জমি আছে। তাছাড়া আমি কি বিনা কারণে নিছি?",
+     "startFrame": 21594,
+     "endFrame": 21924,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "কুদ্দুস চাচা কি জানতেন আপনি খুঁটি সরাইবেন?",
+     "startFrame": 21914,
+     "endFrame": 22051,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 21603,
+     "endFrame": 21908
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 21923,
+     "endFrame": 22034
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 21603,
+     "endFrame": 21908,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 21603,
+     "endFrame": 21908,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 21923,
+     "endFrame": 22034,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 21923,
+     "endFrame": 22034,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid's logic (L168); Nila's soft question (L170)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N059",
+   "bg": "nila_room",
+   "startFrame": 22122,
+   "endFrame": 22481,
+   "chars": [
+    [
+     "nila_present",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_present",
+     1280,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "night",
+   "props": {
+    "phone": true
+   },
+   "bubbles": [
+    {
+     "char": "majid_present",
      "text": "সব কথা কি মানুষরে বুঝাইয়া কইতে হয়?",
-     "from": "left",
+     "startFrame": 22181,
+     "endFrame": 22271,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "মানে?",
+     "startFrame": 22246,
+     "endFrame": 22286,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "তুই এইসব জিগাস না। কাল যা বলার, ভেবেচিন্তে বলিস।",
+     "startFrame": 22261,
+     "endFrame": 22389,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 22190,
      "endFrame": 22255
     },
     {
-     "text": "মানে?",
-     "from": "right",
-     "char": "nila_present",
+     "char": "majid_present",
      "startFrame": 22255,
      "endFrame": 22270
     },
     {
-     "text": "তুই এইসব জিগাস না। কাল যা বলার, ভেবেচিন্তে বলিস।",
-     "from": "left",
      "char": "majid_present",
      "startFrame": 22270,
      "endFrame": 22373
     }
    ],
-   "mouths": [
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 22190,
+     "endFrame": 22255,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 22190,
+     "endFrame": 22255,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 22255,
+     "endFrame": 22270,
+     "expr": "worry"
+    },
     {
      "char": "nila_present",
      "startFrame": 22255,
-     "endFrame": 22270
+     "endFrame": 22270,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 22270,
+     "endFrame": 22373,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 22270,
+     "endFrame": 22373,
+     "expr": "worry"
     }
    ],
-   "note": "Silence; 'সব কথা কি মানুষরে বুঝাইয়া কইতে হয়?' (L173); মানে? (L174); ধমক (L175)"
+   "note": "Silence; 'সব কথা কি মানুষরে বুঝাইয়া কইতে হয়?' (L173); মানে? (L174); ধমক (L175)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S063",
+   "id": "N060",
    "bg": "spotlight",
-   "startFrame": 22478,
-   "endFrame": 22964,
+   "startFrame": 22481,
+   "endFrame": 22622,
    "chars": [
     [
      "nila_present",
@@ -2693,12 +3638,157 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Phone cuts; Nila reflects — spotlight insert"
+   "exprAt": [],
+   "note": "Phone cuts; Nila reflects — spotlight insert",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S064",
+   "id": "N061",
+   "bg": "spotlight",
+   "startFrame": 22622,
+   "endFrame": 22789,
+   "chars": [
+    [
+     "nila_present",
+     960,
+     1000,
+     1.12,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "spotlight",
+   "props": {
+    "phone": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Phone cuts; Nila reflects — spotlight insert",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N062",
+   "bg": "spotlight",
+   "startFrame": 22789,
+   "endFrame": 22960,
+   "chars": [
+    [
+     "nila_present",
+     960,
+     1000,
+     1.12,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "spotlight",
+   "props": {
+    "phone": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Phone cuts; Nila reflects — spotlight insert",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N063",
    "bg": "tribunal",
-   "startFrame": 22964,
+   "startFrame": 22960,
+   "endFrame": 23177,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     790,
+     945,
+     0.94,
+     "worry",
+     "right",
+     "front"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [
+    {
+     "char": "majid_present",
+     "text": "মা, তুই যা জানিস বল। ভয় পাওয়ার কিছু নাই।",
+     "startFrame": 23013,
+     "endFrame": 23145,
+     "from": "left"
+    }
+   ],
+   "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 23022,
+     "endFrame": 23129
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 23022,
+     "endFrame": 23129,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 23022,
+     "endFrame": 23129,
+     "expr": "worry"
+    }
+   ],
+   "note": "Back at tribunal: 'তুই যা জানিস বল' (L181)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N064",
+   "bg": "tribunal",
+   "startFrame": 23177,
    "endFrame": 23234,
    "chars": [
     [
@@ -2711,12 +3801,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -2729,6 +3819,15 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
@@ -2736,42 +3835,26 @@
      "neutral",
      "left",
      "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "মা, তুই যা জানিস বল। ভয় পাওয়ার কিছু নাই।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 23022,
-     "endFrame": 23129
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 23022,
-     "endFrame": 23129
-    }
-   ],
-   "note": "Back at tribunal: 'তুই যা জানিস বল' (L181)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Back at tribunal: 'তুই যা জানিস বল' (L181)",
+   "actions": {
+    "majid_present": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S065",
+   "id": "N065",
    "bg": "tribunal",
    "startFrame": 23234,
-   "endFrame": 23596,
+   "endFrame": 23444,
    "chars": [
     [
      "majid_present",
@@ -2783,12 +3866,12 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
+     "nila_present",
+     790,
+     945,
+     0.94,
      "worry",
-     "left",
+     "right",
      "front"
     ],
     [
@@ -2801,21 +3884,21 @@
      "idle"
     ],
     [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
      "amin",
      1660,
      940,
      0.9,
      "neutral",
      "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
      "front"
     ]
    ],
@@ -2823,13 +3906,20 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Nila looks at father — anger+fear in his eyes"
+   "exprAt": [],
+   "note": "Nila looks at father — anger+fear in his eyes",
+   "actions": {
+    "majid_present": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S066",
+   "id": "N066",
    "bg": "tribunal",
-   "startFrame": 23596,
-   "endFrame": 24131,
+   "startFrame": 23444,
+   "endFrame": 24874,
    "chars": [
     [
      "majid_present",
@@ -2837,6 +3927,24 @@
      950,
      1.0,
      "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     790,
+     945,
+     0.94,
+     "worry",
+     "right",
+     "front"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
      "right",
      "idle"
     ],
@@ -2850,30 +3958,21 @@
      "front"
     ],
     [
-     "jaalal",
-     960,
-     935,
+     "shahin",
+     1520,
+     945,
      0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
      "neutral",
      "left",
      "front"
     ],
     [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
+     "amin",
+     1670,
+     940,
+     0.9,
+     "neutral",
+     "left",
      "front"
     ]
    ],
@@ -2881,102 +3980,54 @@
    "props": {},
    "bubbles": [
     {
+     "char": "nila_present",
      "text": "চৌদ্দ বছর আগে এক রাতে আব্বা আমাকে হারিকেন নিয়ে জমিতে যেতে বলছিলেন। আমি গেছিলাম। সেখানে দেখছিলাম, আব্বা পুরোনো বাঁশের খুঁটিটা তুলছিলেন। পরে কয়েক হাত দূরে আবার পুঁতে দেন।",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 23491,
-     "endFrame": 23961
-    }
-   ],
-   "mouths": [
+     "startFrame": 23482,
+     "endFrame": 23978,
+     "from": "left"
+    },
     {
-     "char": "nila_present",
-     "startFrame": 23491,
-     "endFrame": 23961
-    }
-   ],
-   "note": "NILA TESTIFIES (L185 — long line)"
-  },
-  {
-   "id": "S067",
-   "bg": "tribunal",
-   "startFrame": 24131,
-   "endFrame": 24312,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "shahin",
-     1520,
-     945,
-     0.92,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
+     "char": "shahin",
      "text": "আপা, তুই তখন ছোট আছিলি! এত বছর আগের কথা তোর মনে আছে?",
-     "from": "right",
-     "char": "shahin",
-     "startFrame": 24026,
-     "endFrame": 24162
+     "startFrame": 24017,
+     "endFrame": 24178,
+     "from": "right"
     },
     {
+     "char": "nila_present",
      "text": "মনে আছে।",
-     "from": "left",
+     "startFrame": 24168,
+     "endFrame": 24223,
+     "from": "left"
+    },
+    {
      "char": "nila_present",
-     "startFrame": 24177,
-     "endFrame": 24207
+     "text": "তুই কি নিজে মাপছিলি? কত হাত সরাইছে, জানিস?",
+     "startFrame": 24198,
+     "endFrame": 24374,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "না। আমি জমির মাপ জানি না। কিন্তু খুঁটিটা যে সরাইছিল, সেটা জানি।",
+     "startFrame": 24414,
+     "endFrame": 24625,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "আমি খুঁটি ঠিক করছিলাম। পুরোনোটা ভুল জায়গায় ছিল।",
+     "startFrame": 24750,
+     "endFrame": 24829,
+     "from": "left"
     }
    ],
    "mouths": [
+    {
+     "char": "nila_present",
+     "startFrame": 23491,
+     "endFrame": 23961
+    },
     {
      "char": "shahin",
      "startFrame": 24026,
@@ -2986,92 +4037,9 @@
      "char": "nila_present",
      "startFrame": 24177,
      "endFrame": 24207
-    }
-   ],
-   "note": "Shahin objects (L187); Nila: 'মনে আছে।' (L189)"
-  },
-  {
-   "id": "S068",
-   "bg": "tribunal",
-   "startFrame": 24312,
-   "endFrame": 24714,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "shahin",
-     1520,
-     945,
-     0.92,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "তুই কি নিজে মাপছিলি? কত হাত সরাইছে, জানিস?",
-     "from": "right",
-     "char": "shahin",
-     "startFrame": 24207,
-     "endFrame": 24358
     },
     {
-     "text": "না। আমি জমির মাপ জানি না। কিন্তু খুঁটিটা যে সরাইছিল, সেটা জানি।",
-     "from": "left",
      "char": "nila_present",
-     "startFrame": 24423,
-     "endFrame": 24609
-    }
-   ],
-   "mouths": [
-    {
-     "char": "shahin",
      "startFrame": 24207,
      "endFrame": 24358
     },
@@ -3079,15 +4047,96 @@
      "char": "nila_present",
      "startFrame": 24423,
      "endFrame": 24609
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24759,
+     "endFrame": 24813
     }
    ],
-   "note": "Shahin: 'নিজে মাপছিলি?' (L190); Nila shakes head + L192"
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 23491,
+     "endFrame": 23961,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 23491,
+     "endFrame": 23961,
+     "expr": "worry"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 24026,
+     "endFrame": 24162,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24026,
+     "endFrame": 24162,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 24177,
+     "endFrame": 24207,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24177,
+     "endFrame": 24207,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 24207,
+     "endFrame": 24358,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24207,
+     "endFrame": 24358,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 24423,
+     "endFrame": 24609,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24423,
+     "endFrame": 24609,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 24759,
+     "endFrame": 24813,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 24759,
+     "endFrame": 24813,
+     "expr": "worry"
+    }
+   ],
+   "note": "Shahin: 'নিজে মাপছিলি?' (L190); Nila shakes head + L192",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S069",
+   "id": "N067",
    "bg": "tribunal",
-   "startFrame": 24714,
-   "endFrame": 24918,
+   "startFrame": 24874,
+   "endFrame": 25270,
    "chars": [
     [
      "majid_present",
@@ -3095,6 +4144,24 @@
      950,
      1.0,
      "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     790,
+     945,
+     0.94,
+     "worry",
+     "right",
+     "front"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
      "right",
      "idle"
     ],
@@ -3108,37 +4175,10 @@
      "front"
     ],
     [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
      "amin",
      1660,
      940,
      0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "shahin",
-     1520,
-     945,
-     0.92,
      "neutral",
      "left",
      "front"
@@ -3148,83 +4188,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "আমি খুঁটি ঠিক করছিলাম। পুরোনোটা ভুল জায়গায় ছিল।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 24759,
-     "endFrame": 24813
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 24759,
-     "endFrame": 24813
-    }
-   ],
-   "note": "Shahin quiets; Majid: 'খুঁটি ঠিক করছিলাম' (L195)"
-  },
-  {
-   "id": "S070",
-   "bg": "tribunal",
-   "startFrame": 24918,
-   "endFrame": 25234,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "তাহলে আমিনের মাপের সঙ্গে মিলাইয়া দেখা যাক।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 24975,
-     "endFrame": 25129
+     "startFrame": 24966,
+     "endFrame": 25145,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -3234,23 +4202,32 @@
      "endFrame": 25129
     }
    ],
-   "note": "Jaalal: 'আমিনের মাপের সঙ্গে মিলাইয়া দেখা যাক' (L198)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 24975,
+     "endFrame": 25129,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 24975,
+     "endFrame": 25129,
+     "expr": "worry"
+    }
+   ],
+   "note": "Jaalal: 'আমিনের মাপের সঙ্গে মিলাইয়া দেখা যাক' (L198)",
+   "actions": {
+    "kuddus": "point"
+   },
+   "fx": []
   },
   {
-   "id": "S071",
+   "id": "N068",
    "bg": "tribunal",
-   "startFrame": 25234,
-   "endFrame": 25614,
+   "startFrame": 25270,
+   "endFrame": 26735,
    "chars": [
-    [
-     "amin",
-     1000,
-     950,
-     1.08,
-     "neutral",
-     "right",
-     "front"
-    ],
     [
      "jaalal",
      520,
@@ -3259,228 +4236,153 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "majid_present",
+     960,
+     950,
+     1.08,
+     "neutral",
+     "right",
+     "idle"
+    ],
+    [
+     "amin",
+     1110,
+     950,
+     1.08,
+     "neutral",
+     "right",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {
     "map_open": true
    },
-   "bubbles": [],
-   "mouths": [],
-   "note": "Amin demonstrates the map overlap"
-  },
-  {
-   "id": "S072",
-   "bg": "tribunal",
-   "startFrame": 25614,
-   "endFrame": 25849,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "নকশা অনেক পুরোনো। সব সময় তো মাপ এক থাকে না।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 25605,
-     "endFrame": 25744
-    }
-   ],
-   "mouths": [
+     "startFrame": 25596,
+     "endFrame": 25760,
+     "from": "right"
+    },
     {
      "char": "majid_present",
-     "startFrame": 25605,
-     "endFrame": 25744
-    }
-   ],
-   "note": "Majid stares at paper; 'নকশা অনেক পুরোনো' (L202)"
-  },
-  {
-   "id": "S073",
-   "bg": "tribunal",
-   "startFrame": 25849,
-   "endFrame": 26307,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "এই জন্যই দুই পক্ষের কাগজ মিলাইছি। আর শুধু নকশা না, আশপাশের পুরোনো সীমানাও দেখছি। আপনি চাইলে অন্য আমিন দিয়াও যাচাই করাইতে পারেন।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 25798,
-     "endFrame": 26202
-    }
-   ],
-   "mouths": [
+     "startFrame": 25789,
+     "endFrame": 26219,
+     "from": "right"
+    },
     {
      "char": "majid_present",
-     "startFrame": 25798,
-     "endFrame": 26202
-    }
-   ],
-   "note": "Amin: 'দুই পক্ষের কাগজ মিলাইছি' (L204)"
-  },
-  {
-   "id": "S074",
-   "bg": "tribunal",
-   "startFrame": 26307,
-   "endFrame": 26507,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "আমি আবার মাপতে রাজি আছি। কিন্তু আমার জমির ভাগ আমি আর ছাড়ব না।",
-     "from": "left",
+     "startFrame": 26248,
+     "endFrame": 26419,
+     "from": "right"
+    },
+    {
      "char": "majid_present",
-     "startFrame": 26257,
-     "endFrame": 26402
+     "text": "আপনি আমারে চোর বানাইয়া ছাড়বেন, এইটাই তো চান!",
+     "startFrame": 26481,
+     "endFrame": 26708,
+     "from": "right"
     }
    ],
    "mouths": [
     {
      "char": "majid_present",
+     "startFrame": 25605,
+     "endFrame": 25744
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 25798,
+     "endFrame": 26202
+    },
+    {
+     "char": "majid_present",
      "startFrame": 26257,
      "endFrame": 26402
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 26490,
+     "endFrame": 26692
     }
    ],
-   "note": "Kuddus: 'আমি আবার মাপতে রাজি' (L206)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 25605,
+     "endFrame": 25744,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 25605,
+     "endFrame": 25744,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 25798,
+     "endFrame": 26202,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 25798,
+     "endFrame": 26202,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 26257,
+     "endFrame": 26402,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 26257,
+     "endFrame": 26402,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 26490,
+     "endFrame": 26692,
+     "expr": "shock"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 26490,
+     "endFrame": 26692,
+     "expr": "shock"
+    }
+   ],
+   "note": "Amin demonstrates the map overlap",
+   "actions": {
+    "amin": "point",
+    "jaalal": "point"
+   },
+   "fx": []
   },
   {
-   "id": "S075",
+   "id": "N069",
    "bg": "tribunal",
-   "startFrame": 26507,
-   "endFrame": 26797,
+   "startFrame": 26735,
+   "endFrame": 27543,
    "chars": [
     [
      "majid_present",
      620,
      950,
      1.0,
-     "angry",
-     "right",
-     "gesture"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
      "worry",
-     "left",
-     "front"
+     "right",
+     "idle"
     ],
     [
      "jaalal",
@@ -3488,51 +4390,6 @@
      935,
      0.92,
      "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "আপনি আমারে চোর বানাইয়া ছাড়বেন, এইটাই তো চান!",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 26490,
-     "endFrame": 26692
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 26490,
-     "endFrame": 26692
-    }
-   ],
-   "note": "Majid irritated: 'চোর বানাইয়া ছাডবেন!' (L208)"
-  },
-  {
-   "id": "S076",
-   "bg": "tribunal",
-   "startFrame": 26797,
-   "endFrame": 27592,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
      "right",
      "idle"
     ],
@@ -3546,15 +4403,6 @@
      "front"
     ],
     [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
      "amin",
      1660,
      940,
@@ -3568,11 +4416,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "মজিদ ভাই, আমি আপনার কাছ থেকে টাকা ধার নিছি, না আপনি আমার কাছ থেকে নিছেন? আপনার বউয়ের চিকিৎসার সময় আমি টাকা দিছিলাম। সেই টাকা ফেরত দিতে পারেন নাই, আমি আপনাকে মানুষের সামনে অপমান করি নাই। কিন্তু তাই বইলা আমার জমিটাও কি আপনার হইয়া গেল?",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 26813,
-     "endFrame": 27487
+     "text": "মজিদ ভাই, আমি আপনার কাছ থেকে টাকা ধার নিছি, না আপনি আমার কাছ থেকে নিছেন? আপনার বউয়ের চিকিৎসার সময় আমি টাকা দিছিলাম। সেই টাকা ফেরত দিতে পারেন নাই, আমি আপনাকে মানুষের সামনে অপমান করি নাই। কিন্তু তাই বইলা আমার জমিটাও কি আপনার হইয়া গেল?",
+     "startFrame": 26804,
+     "endFrame": 27503,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -3582,13 +4430,29 @@
      "endFrame": 27487
     }
    ],
-   "note": "Kuddus stares, then the loan speech (L211)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 26813,
+     "endFrame": 27487,
+     "expr": "angry"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 26813,
+     "endFrame": 27487,
+     "expr": "sad"
+    }
+   ],
+   "note": "Kuddus stares, then the loan speech (L211)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S077",
+   "id": "N070",
    "bg": "tribunal",
-   "startFrame": 27592,
-   "endFrame": 27748,
+   "startFrame": 27543,
+   "endFrame": 27643,
    "chars": [
     [
      "majid_present",
@@ -3600,15 +4464,6 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
@@ -3618,11 +4473,11 @@
      "idle"
     ],
     [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
      "left",
      "front"
     ],
@@ -3634,19 +4489,33 @@
      "sad",
      "left",
      "front"
+    ],
+    [
+     "amin",
+     1670,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Words spread across the yard; Shahin head down"
+   "exprAt": [],
+   "note": "Words spread across the yard; Shahin head down",
+   "actions": {
+    "shahin": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S078",
+   "id": "N071",
    "bg": "tribunal",
-   "startFrame": 27748,
-   "endFrame": 27886,
+   "startFrame": 27643,
+   "endFrame": 27858,
    "chars": [
     [
      "majid_present",
@@ -3658,15 +4527,6 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
@@ -3674,6 +4534,15 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "amin",
@@ -3689,11 +4558,11 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "মজিদ, আপনে নিজের কথা বলেন।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 27721,
-     "endFrame": 27781
+     "startFrame": 27712,
+     "endFrame": 27798,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -3703,20 +4572,54 @@
      "endFrame": 27781
     }
    ],
-   "note": "Jaalal: 'আপনে নিজের কথা বলেন' (L215)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 27721,
+     "endFrame": 27781,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 27721,
+     "endFrame": 27781,
+     "expr": "worry"
+    }
+   ],
+   "note": "Jaalal: 'আপনে নিজের কথা বলেন' (L215)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S079",
+   "id": "N072",
    "bg": "tribunal",
-   "startFrame": 27886,
-   "endFrame": 28379,
+   "startFrame": 27858,
+   "endFrame": 30167,
    "chars": [
+    [
+     "nila_present",
+     420,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
     [
      "majid_present",
      620,
      950,
      1.0,
      "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
      "right",
      "idle"
     ],
@@ -3728,15 +4631,6 @@
      "worry",
      "left",
      "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
     ],
     [
      "amin",
@@ -3752,298 +4646,199 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "সত্তর হাজার টাকা আমি নিছিলাম। সেই টাকা দিয়ে আমার বউয়ের চিকিৎসা হইছে। ওই সময় আমি খুব খারাপ অবস্থায় আছিলাম। কুদ্দুসের টাকা ফেরত দিতে পারি নাই।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 27938,
-     "endFrame": 28274
-    }
-   ],
-   "mouths": [
+     "startFrame": 27929,
+     "endFrame": 28290,
+     "from": "left"
+    },
     {
      "char": "majid_present",
-     "startFrame": 27938,
-     "endFrame": 28274
-    }
-   ],
-   "note": "Majid looks at ground — confession part 1 (L218)"
-  },
-  {
-   "id": "S080",
-   "bg": "tribunal",
-   "startFrame": 28379,
-   "endFrame": 28885,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "আমি মনে মনে ভাবছিলাম, ওই জমির অংশটুকু আমার কাছে থাকলে ধারটার হিসাব কিছুটা মিটে যায়। কিন্তু কুদ্দুসরে কখনো বলি নাই যে আমি জমির বদলে টাকা ধরতেছি। নিজের মনে হিসাব কইরা নিছি।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 28386,
-     "endFrame": 28780
-    }
-   ],
-   "mouths": [
+     "startFrame": 28377,
+     "endFrame": 28796,
+     "from": "left"
+    },
     {
      "char": "majid_present",
-     "startFrame": 28386,
-     "endFrame": 28780
-    }
-   ],
-   "note": "Pause; confession part 2 (L220)"
-  },
-  {
-   "id": "S081",
-   "bg": "tribunal",
-   "startFrame": 28885,
-   "endFrame": 29350,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "sad",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "আপনি বললে আমি কী করতাম, সেইটা পরে দেখা যাইত। কিন্তু না বইলা অন্যের জমি নিজের নামে কইরা নেওয়ার অধিকার আপনার ছিল না।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 28884,
-     "endFrame": 29245
-    }
-   ],
-   "mouths": [
+     "startFrame": 28875,
+     "endFrame": 29262,
+     "from": "left"
+    },
     {
      "char": "majid_present",
-     "startFrame": 28884,
-     "endFrame": 29245
-    }
-   ],
-   "note": "Kuddus: 'না বইলা অন্যের জমি নেওয়ার অধিকার ছিল না' (L222)"
-  },
-  {
-   "id": "S082",
-   "bg": "tribunal",
-   "startFrame": 29350,
-   "endFrame": 29546,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "তুই এই কথাটা জানতি?",
-     "from": "left",
+     "startFrame": 29339,
+     "endFrame": 29457,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "না আব্বা। আপনি মনে মনে কী হিসাব করছেন, সেইটা জানতাম না। শুধু দেখছিলাম, আপনি খুঁটি সরাইছেন।",
+     "startFrame": 29447,
+     "endFrame": 29764,
+     "from": "left"
+    },
+    {
      "char": "majid_present",
-     "startFrame": 29348,
-     "endFrame": 29441
+     "text": "তুই যদি সেদিন আমাকে জিগাইতিস, আমি বলতাম।",
+     "startFrame": 29780,
+     "endFrame": 29944,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "আমি জিগাইছিলাম আব্বা। আপনি বলছিলেন, বড়দের হিসাব।",
+     "startFrame": 30014,
+     "endFrame": 30129,
+     "from": "left"
     }
    ],
    "mouths": [
     {
      "char": "majid_present",
+     "startFrame": 27938,
+     "endFrame": 28274
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 28386,
+     "endFrame": 28780
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 28884,
+     "endFrame": 29245
+    },
+    {
+     "char": "majid_present",
      "startFrame": 29348,
      "endFrame": 29441
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 29456,
+     "endFrame": 29747
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 29789,
+     "endFrame": 29928
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 30023,
+     "endFrame": 30112
     }
    ],
-   "note": "Majid turns to daughter: 'তুই এই কথাটা জানতি?' (L225)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 27938,
+     "endFrame": 28274,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 27938,
+     "endFrame": 28274,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 28386,
+     "endFrame": 28780,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 28386,
+     "endFrame": 28780,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 28884,
+     "endFrame": 29245,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 28884,
+     "endFrame": 29245,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 29348,
+     "endFrame": 29441,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 29348,
+     "endFrame": 29441,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 29456,
+     "endFrame": 29747,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 29456,
+     "endFrame": 29747,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 29789,
+     "endFrame": 29928,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 29789,
+     "endFrame": 29928,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 30023,
+     "endFrame": 30112,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 30023,
+     "endFrame": 30112,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid looks at ground — confession part 1 (L218)",
+   "actions": {
+    "kuddus": "worry"
+   },
+   "fx": []
   },
   {
-   "id": "S083",
+   "id": "N073",
    "bg": "tribunal",
-   "startFrame": 29546,
-   "endFrame": 29852,
+   "startFrame": 30167,
+   "endFrame": 30215,
    "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ],
     [
      "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "না আব্বা। আপনি মনে মনে কী হিসাব করছেন, সেইটা জানতাম না। শুধু দেখছিলাম, আপনি খুঁটি সরাইছেন।",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 29456,
-     "endFrame": 29747
-    }
-   ],
-   "mouths": [
-    {
-     "char": "nila_present",
-     "startFrame": 29456,
-     "endFrame": 29747
-    }
-   ],
-   "note": "Nila: 'শুধু দেখছিলাম, আপনি খুঁটি সরাইছেন' (L227)"
-  },
-  {
-   "id": "S084",
-   "bg": "tribunal",
-   "startFrame": 29852,
-   "endFrame": 30033,
-   "chars": [
+     420,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
     [
      "majid_present",
      620,
@@ -4054,65 +4849,11 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
      0.92,
      "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "তুই যদি সেদিন আমাকে জিগাইতিস, আমি বলতাম।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 29789,
-     "endFrame": 29928
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 29789,
-     "endFrame": 29928
-    }
-   ],
-   "note": "Majid very softly: 'তুই যদি সেদিন জিগাইতিস…' (L229)"
-  },
-  {
-   "id": "S085",
-   "bg": "tribunal",
-   "startFrame": 30033,
-   "endFrame": 30217,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
      "right",
      "idle"
     ],
@@ -4126,15 +4867,6 @@
      "front"
     ],
     [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
      "amin",
      1660,
      940,
@@ -4142,42 +4874,22 @@
      "neutral",
      "left",
      "front"
-    ],
-    [
-     "nila_present",
-     790,
-     945,
-     0.94,
-     "worry",
-     "right",
-     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "আমি জিগাইছিলাম আব্বা। আপনি বলছিলেন, বড়দের হিসাব।",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 30023,
-     "endFrame": 30112
-    }
-   ],
-   "mouths": [
-    {
-     "char": "nila_present",
-     "startFrame": 30023,
-     "endFrame": 30112
-    }
-   ],
-   "note": "Nila: 'আপনি বলছিলেন, বড়দের হিসাব' (L232)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid looks at ground — confession part 1 (L218)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S086",
+   "id": "N074",
    "bg": "spotlight",
-   "startFrame": 30217,
-   "endFrame": 30584,
+   "startFrame": 30215,
+   "endFrame": 30331,
    "chars": [
     [
      "majid_present",
@@ -4193,13 +4905,41 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Majid's face falls — spotlight closeup"
+   "exprAt": [],
+   "note": "Majid's face falls — spotlight closeup",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S087",
+   "id": "N075",
+   "bg": "spotlight",
+   "startFrame": 30331,
+   "endFrame": 30558,
+   "chars": [
+    [
+     "majid_present",
+     960,
+     1000,
+     1.15,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "spotlight",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid's face falls — spotlight closeup",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N076",
    "bg": "tribunal",
-   "startFrame": 30584,
-   "endFrame": 31560,
+   "startFrame": 30558,
+   "endFrame": 30690,
    "chars": [
     [
      "majid_present",
@@ -4211,15 +4951,6 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
@@ -4227,6 +4958,15 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "amin",
@@ -4242,13 +4982,16 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Verdict narration (L235-237)"
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S088",
+   "id": "N077",
    "bg": "tribunal",
-   "startFrame": 31560,
-   "endFrame": 31741,
+   "startFrame": 30690,
+   "endFrame": 30834,
    "chars": [
     [
      "majid_present",
@@ -4256,6 +4999,15 @@
      950,
      1.0,
      "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
      "right",
      "idle"
     ],
@@ -4269,6 +5021,40 @@
      "front"
     ],
     [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N078",
+   "bg": "tribunal",
+   "startFrame": 30834,
+   "endFrame": 30969,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
      "jaalal",
      960,
      935,
@@ -4276,6 +5062,275 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N079",
+   "bg": "tribunal",
+   "startFrame": 30969,
+   "endFrame": 31147,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N080",
+   "bg": "tribunal",
+   "startFrame": 31147,
+   "endFrame": 31205,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N081",
+   "bg": "tribunal",
+   "startFrame": 31205,
+   "endFrame": 31270,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N082",
+   "bg": "tribunal",
+   "startFrame": 31270,
+   "endFrame": 31317,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N083",
+   "bg": "tribunal",
+   "startFrame": 31317,
+   "endFrame": 31704,
+   "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "amin",
@@ -4291,11 +5346,11 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "আমি মাপ ঠিক থাকলে মানি। আমার জমি আমি চাই।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 31527,
-     "endFrame": 31636
+     "startFrame": 31518,
+     "endFrame": 31653,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -4305,13 +5360,29 @@
      "endFrame": 31636
     }
    ],
-   "note": "Kuddus: 'মাপ ঠিক থাকলে মানি' (L239)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 31527,
+     "endFrame": 31636,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 31527,
+     "endFrame": 31636,
+     "expr": "worry"
+    }
+   ],
+   "note": "Verdict narration (L235-237)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S089",
+   "id": "N084",
    "bg": "tribunal",
-   "startFrame": 31741,
-   "endFrame": 31969,
+   "startFrame": 31704,
+   "endFrame": 32147,
    "chars": [
     [
      "majid_present",
@@ -4323,15 +5394,6 @@
      "idle"
     ],
     [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
      "jaalal",
      960,
      935,
@@ -4339,6 +5401,15 @@
      "calm",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
     ],
     [
      "amin",
@@ -4354,90 +5425,67 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "আরেকবার মাপেন। তারপর যা ঠিক হয়, তাই হবে।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 31777,
-     "endFrame": 31864
-    }
-   ],
-   "mouths": [
+     "startFrame": 31768,
+     "endFrame": 31880,
+     "from": "left"
+    },
     {
      "char": "majid_present",
-     "startFrame": 31777,
-     "endFrame": 31864
-    }
-   ],
-   "note": "Majid: 'আরেকবার মাপেন' (L241)"
-  },
-  {
-   "id": "S090",
-   "bg": "tribunal",
-   "startFrame": 31969,
-   "endFrame": 32114,
-   "chars": [
-    [
-     "majid_present",
-     620,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "ঠিক আছে। সাত দিন পর আবার মাপ হবে।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 31954,
-     "endFrame": 32009
+     "startFrame": 31945,
+     "endFrame": 32025,
+     "from": "left"
     }
    ],
    "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 31777,
+     "endFrame": 31864
+    },
     {
      "char": "majid_present",
      "startFrame": 31954,
      "endFrame": 32009
     }
    ],
-   "note": "Jaalal: 'সাত দিন পর আবার মাপ' (L243)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 31777,
+     "endFrame": 31864,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 31777,
+     "endFrame": 31864,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 31954,
+     "endFrame": 32009,
+     "expr": "neutral"
+    },
+    {
+     "char": "jaalal",
+     "startFrame": 31954,
+     "endFrame": 32009,
+     "expr": "worry"
+    }
+   ],
+   "note": "Jaalal: 'সাত দিন পর আবার মাপ' (L243)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S091",
+   "id": "N085",
    "bg": "tribunal",
-   "startFrame": 32114,
-   "endFrame": 32478,
+   "startFrame": 32147,
+   "endFrame": 32260,
    "chars": [
     [
      "majid_present",
@@ -4447,33 +5495,6 @@
      "worry",
      "right",
      "idle"
-    ],
-    [
-     "kuddus",
-     1360,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "front"
-    ],
-    [
-     "jaalal",
-     960,
-     935,
-     0.92,
-     "calm",
-     "right",
-     "idle"
-    ],
-    [
-     "amin",
-     1660,
-     940,
-     0.9,
-     "neutral",
-     "left",
-     "front"
     ],
     [
      "nila_present",
@@ -4483,20 +5504,120 @@
      "worry",
      "right",
      "front"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Tribunal ends; nobody won; new tribunal awaits at home"
+   "exprAt": [],
+   "note": "Tribunal ends; nobody won; new tribunal awaits at home",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S092",
-   "bg": "home_int",
-   "startFrame": 32478,
-   "endFrame": 32869,
+   "id": "N086",
+   "bg": "tribunal",
+   "startFrame": 32260,
+   "endFrame": 32373,
    "chars": [
+    [
+     "majid_present",
+     620,
+     950,
+     1.0,
+     "worry",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     790,
+     945,
+     0.94,
+     "worry",
+     "right",
+     "front"
+    ],
+    [
+     "jaalal",
+     960,
+     935,
+     0.92,
+     "calm",
+     "right",
+     "idle"
+    ],
+    [
+     "kuddus",
+     1360,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "amin",
+     1660,
+     940,
+     0.9,
+     "neutral",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Tribunal ends; nobody won; new tribunal awaits at home",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N087",
+   "bg": "home_int",
+   "startFrame": 32373,
+   "endFrame": 33232,
+   "chars": [
+    [
+     "majid_present",
+     520,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
     [
      "shahin",
      800,
@@ -4520,11 +5641,25 @@
    "props": {},
    "bubbles": [
     {
-     "text": "দেখছ মা? নিজের আপা আজ গ্রামের মানুষের সামনে আব্বারে কীভাবে দাঁড় করাইল?",
-     "from": "left",
      "char": "shahin",
-     "startFrame": 32517,
-     "endFrame": 32764
+     "text": "দেখছ মা? নিজের আপা আজ গ্রামের মানুষের সামনে আব্বারে কীভাবে দাঁড় করাইল?",
+     "startFrame": 32508,
+     "endFrame": 32780,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "তোর আপা যা দেখছে, তাই তো বলছে।",
+     "startFrame": 32770,
+     "endFrame": 32845,
+     "from": "left"
+    },
+    {
+     "char": "shahin",
+     "text": "তুমিও এখন আপার পক্ষ নাও। ওই জমিতে আমি ছাউনি বানাইছি। কত টাকা ধার করছি, সেইটা কেউ জানে?",
+     "startFrame": 32906,
+     "endFrame": 33212,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -4532,30 +5667,91 @@
      "char": "shahin",
      "startFrame": 32517,
      "endFrame": 32764
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 32779,
+     "endFrame": 32829
+    },
+    {
+     "char": "shahin",
+     "startFrame": 32914,
+     "endFrame": 33196
     }
    ],
-   "note": "Home: Shahin complains (L249)"
+   "exprAt": [
+    {
+     "char": "shahin",
+     "startFrame": 32517,
+     "endFrame": 32764,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 32517,
+     "endFrame": 32764,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 32779,
+     "endFrame": 32829,
+     "expr": "neutral"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 32779,
+     "endFrame": 32829,
+     "expr": "worry"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 32914,
+     "endFrame": 33196,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 32914,
+     "endFrame": 33196,
+     "expr": "worry"
+    }
+   ],
+   "note": "Home: Shahin complains (L249)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S093",
+   "id": "N088",
    "bg": "home_int",
-   "startFrame": 32869,
-   "endFrame": 32934,
+   "startFrame": 33232,
+   "endFrame": 33336,
    "chars": [
     [
-     "amena",
-     850,
-     930,
-     1.0,
-     "calm",
+     "majid_present",
+     700,
+     950,
+     0.95,
+     "sad",
      "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     1250,
+     950,
+     1.0,
+     "worry",
+     "left",
      "front"
     ],
     [
      "shahin",
-     1350,
-     950,
-     0.95,
+     1600,
+     945,
+     0.9,
      "angry",
      "left",
      "idle"
@@ -4563,68 +5759,110 @@
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "তোর আপা যা দেখছে, তাই তো বলছে।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 32779,
-     "endFrame": 32829
-    }
-   ],
+   "bubbles": [],
    "mouths": [],
-   "note": "Amena: 'তোর আপা যা দেখছে, তাই বলছে' (L251)"
+   "exprAt": [],
+   "note": "Majid silent on veranda; Nila asks Shahin (L257)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S094",
+   "id": "N089",
    "bg": "home_int",
-   "startFrame": 32934,
-   "endFrame": 33301,
+   "startFrame": 33336,
+   "endFrame": 33384,
    "chars": [
     [
-     "shahin",
-     850,
+     "majid_present",
+     700,
      950,
-     1.0,
-     "angry",
+     0.95,
+     "sad",
      "right",
-     "gesture"
+     "idle"
     ],
     [
-     "amena",
-     1400,
-     930,
+     "nila_present",
+     1250,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "shahin",
+     1600,
+     945,
      0.9,
-     "sad",
+     "angry",
      "left",
      "idle"
     ]
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "তুমিও এখন আপার পক্ষ নাও। ওই জমিতে আমি ছাউনি বানাইছি। কত টাকা ধার করছি, সেইটা কেউ জানে?",
-     "from": "left",
-     "char": "shahin",
-     "startFrame": 32914,
-     "endFrame": 33196
-    }
-   ],
-   "mouths": [
-    {
-     "char": "shahin",
-     "startFrame": 32914,
-     "endFrame": 33196
-    }
-   ],
-   "note": "Shahin: cowshed loans fear (L253)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid silent on veranda; Nila asks Shahin (L257)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S095",
+   "id": "N090",
    "bg": "home_int",
-   "startFrame": 33301,
-   "endFrame": 33819,
+   "startFrame": 33384,
+   "endFrame": 33511,
+   "chars": [
+    [
+     "majid_present",
+     700,
+     950,
+     0.95,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "nila_present",
+     1250,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "front"
+    ],
+    [
+     "shahin",
+     1600,
+     945,
+     0.9,
+     "angry",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid silent on veranda; Nila asks Shahin (L257)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
+  },
+  {
+   "id": "N091",
+   "bg": "home_int",
+   "startFrame": 33511,
+   "endFrame": 33931,
    "chars": [
     [
      "majid_present",
@@ -4658,72 +5896,67 @@
    "props": {},
    "bubbles": [
     {
+     "char": "nila_present",
      "text": "শাহিন, তুই ছাউনি বানানোর আগে জায়গার কাগজ দেখছিলি?",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 33570,
-     "endFrame": 33714
-    }
-   ],
-   "mouths": [
+     "startFrame": 33561,
+     "endFrame": 33730,
+     "from": "right"
+    },
     {
-     "char": "nila_present",
-     "startFrame": 33570,
-     "endFrame": 33714
-    }
-   ],
-   "note": "Majid silent on veranda; Nila asks Shahin (L257)"
-  },
-  {
-   "id": "S096",
-   "bg": "home_int",
-   "startFrame": 33819,
-   "endFrame": 33952,
-   "chars": [
-    [
-     "shahin",
-     900,
-     950,
-     1.0,
-     "angry",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1450,
-     950,
-     0.95,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
+     "char": "shahin",
      "text": "আব্বা বলছে আমাদের জমি। আমি কি আব্বারে অবিশ্বাস করব?",
-     "from": "left",
-     "char": "shahin",
-     "startFrame": 33729,
-     "endFrame": 33847
+     "startFrame": 33720,
+     "endFrame": 33864,
+     "from": "right"
     }
    ],
    "mouths": [
+    {
+     "char": "nila_present",
+     "startFrame": 33570,
+     "endFrame": 33714
+    },
     {
      "char": "shahin",
      "startFrame": 33729,
      "endFrame": 33847
     }
    ],
-   "note": "Shahin: 'আব্বারে অবিশ্বাস করব?' (L259)"
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 33570,
+     "endFrame": 33714,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 33570,
+     "endFrame": 33714,
+     "expr": "worry"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 33729,
+     "endFrame": 33847,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 33729,
+     "endFrame": 33847,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid silent on veranda; Nila asks Shahin (L257)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S097",
+   "id": "N092",
    "bg": "home_int",
-   "startFrame": 33952,
-   "endFrame": 34247,
+   "startFrame": 33931,
+   "endFrame": 34142,
    "chars": [
     [
      "shahin",
@@ -4739,13 +5972,45 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Shahin leaves; fear of changed calculations"
+   "exprAt": [],
+   "note": "Shahin leaves; fear of changed calculations",
+   "actions": {
+    "shahin": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S098",
+   "id": "N093",
+   "bg": "home_int",
+   "startFrame": 34142,
+   "endFrame": 34238,
+   "chars": [
+    [
+     "shahin",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Shahin leaves; fear of changed calculations",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N094",
    "bg": "land",
-   "startFrame": 34247,
-   "endFrame": 34869,
+   "startFrame": 34238,
+   "endFrame": 34472,
    "chars": [
     [
      "amin",
@@ -4772,13 +6037,124 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "7 days later: second survey; Majid keeps looking at old boundary"
+   "exprAt": [],
+   "note": "7 days later: second survey; Majid keeps looking at old boundary",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S099",
+   "id": "N095",
    "bg": "land",
-   "startFrame": 34869,
-   "endFrame": 35541,
+   "startFrame": 34472,
+   "endFrame": 34608,
+   "chars": [
+    [
+     "amin",
+     780,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "front"
+    ],
+    [
+     "majid_present",
+     1150,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "stakes_red": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "7 days later: second survey; Majid keeps looking at old boundary",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N096",
+   "bg": "land",
+   "startFrame": 34608,
+   "endFrame": 34764,
+   "chars": [
+    [
+     "amin",
+     780,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "front"
+    ],
+    [
+     "majid_present",
+     1150,
+     950,
+     1.0,
+     "worry",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "stakes_red": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "7 days later: second survey; Majid keeps looking at old boundary",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N097",
+   "bg": "land",
+   "startFrame": 34764,
+   "endFrame": 34914,
+   "chars": [
+    [
+     "kuddus",
+     750,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "front"
+    ],
+    [
+     "majid_present",
+     1300,
+     950,
+     1.0,
+     "sad",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "stakes_red": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Same result; land returned; time granted; Kuddus (L269), Majid (L271) — first eye contact",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N098",
+   "bg": "land",
+   "startFrame": 34914,
+   "endFrame": 35436,
    "chars": [
     [
      "kuddus",
@@ -4805,18 +6181,18 @@
    },
    "bubbles": [
     {
-     "text": "ঘরটা একদিনে বানানো হয় নাই, বুঝি। কিন্তু আমিও আর অপেক্ষা করতে পারতেছি না।",
-     "from": "right",
      "char": "majid_present",
-     "startFrame": 34993,
-     "endFrame": 35246
+     "text": "ঘরটা একদিনে বানানো হয় নাই, বুঝি। কিন্তু আমিও আর অপেক্ষা করতে পারতেছি না।",
+     "startFrame": 34984,
+     "endFrame": 35262,
+     "from": "right"
     },
     {
-     "text": "সময়মতো সরাইয়া ফেলব।",
-     "from": "right",
      "char": "majid_present",
-     "startFrame": 35261,
-     "endFrame": 35324
+     "text": "সময়মতো সরাইয়া ফেলব।",
+     "startFrame": 35252,
+     "endFrame": 35341,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -4831,14 +6207,87 @@
      "endFrame": 35324
     }
    ],
-   "note": "Same result; land returned; time granted; Kuddus (L269), Majid (L271) — first eye contact"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 34993,
+     "endFrame": 35246,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 34993,
+     "endFrame": 35246,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 35261,
+     "endFrame": 35324,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 35261,
+     "endFrame": 35324,
+     "expr": "worry"
+    }
+   ],
+   "note": "Same result; land returned; time granted; Kuddus (L269), Majid (L271) — first eye contact",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S100",
+   "id": "N099",
+   "bg": "land",
+   "startFrame": 35436,
+   "endFrame": 35541,
+   "chars": [
+    [
+     "kuddus",
+     750,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "front"
+    ],
+    [
+     "majid_present",
+     1300,
+     950,
+     1.0,
+     "sad",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "stakes_red": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Same result; land returned; time granted; Kuddus (L269), Majid (L271) — first eye contact",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N100",
    "bg": "kitchen",
    "startFrame": 35541,
-   "endFrame": 35871,
+   "endFrame": 37714,
    "chars": [
+    [
+     "majid_present",
+     640,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
     [
      "amena",
      850,
@@ -4862,236 +6311,194 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "তোর আব্বা ওই জমির কথা আমারেও ঠিকমতো বুঝায় নাই।",
-     "from": "right",
+     "startFrame": 35611,
+     "endFrame": 35782,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "একবার জিগাইছিলাম, কুদ্দুসের জমির সীমানা কেন সরল। তোর আব্বা বলছিল, টাকার হিসাব মিটাইয়া নিছে। আমি আর কথা বাড়াই নাই। তখন আমার চিকিৎসা চলতেছিল। সংসারে কত সমস্যা। ভাবছিলাম, পুরুষ মানুষ নিজেরা বুঝে করেছে।",
+     "startFrame": 35857,
+     "endFrame": 36371,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "তুমি কি জানতা, কুদ্দুস চাচা জমি দিতে রাজি হয় নাই?",
+     "startFrame": 36360,
+     "endFrame": 36512,
+     "from": "right"
+    },
+    {
+     "char": "amena",
+     "text": "না মা। যদি জানতাম, তাহলে হয়তো তোর আব্বারে আরও আগে জিগাইতাম।",
+     "startFrame": 36534,
+     "endFrame": 36648,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "একটা কথা কী জানিস? তোর আব্বা আমাকে বাঁচাইতে গিয়া ধার নিছিল। এই কথা মনে করে আমি এত বছর ওই টাকার কথা ভুলে থাকতে চাইছি। কিন্তু অন্যের জমি নিয়ে নেওয়ার কথা তো আমি জানতাম না।",
+     "startFrame": 36739,
+     "endFrame": 37263,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "তুই সত্যি বলছিস। কিন্তু তোর আব্বার কষ্টটাও বুঝিস। মানুষটা সারাজীবন ভাবছে, সবাই তার কাছে সাহায্য চাইব, কেউ তার ভুল ধরবে না।",
+     "startFrame": 37268,
+     "endFrame": 37549,
+     "from": "left"
+    }
+   ],
+   "mouths": [
+    {
      "char": "majid_present",
      "startFrame": 35620,
      "endFrame": 35766
-    }
-   ],
-   "mouths": [],
-   "note": "Evening kitchen: mother calls Nila beside her (L275)"
-  },
-  {
-   "id": "S101",
-   "bg": "kitchen",
-   "startFrame": 35871,
-   "endFrame": 36459,
-   "chars": [
-    [
-     "amena",
-     850,
-     930,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1300,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+    },
     {
-     "text": "একবার জিগাইছিলাম, কুদ্দুসের জমির সীমানা কেন সরল। তোর আব্বা বলছিল, টাকার হিসাব মিটাইয়া নিছে। আমি আর কথা বাড়াই নাই। তখন আমার চিকিৎসা চলতেছিল। সংসারে কত সমস্যা। ভাবছিলাম, পুরুষ মানুষ নিজেরা বুঝে করেছে।",
-     "from": "right",
      "char": "majid_present",
      "startFrame": 35866,
      "endFrame": 36354
-    }
-   ],
-   "mouths": [],
-   "note": "Nila surprised; mother's confession of ignorance (L278)"
-  },
-  {
-   "id": "S102",
-   "bg": "kitchen",
-   "startFrame": 36459,
-   "endFrame": 36600,
-   "chars": [
-    [
-     "nila_present",
-     900,
-     950,
-     1.0,
-     "worry",
-     "right",
-     "front"
-    ],
-    [
-     "amena",
-     1350,
-     930,
-     0.95,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "তুমি কি জানতা, কুদ্দুস চাচা জমি দিতে রাজি হয় নাই?",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 36369,
-     "endFrame": 36495
-    }
-   ],
-   "mouths": [
+    },
     {
      "char": "nila_present",
      "startFrame": 36369,
      "endFrame": 36495
-    }
-   ],
-   "note": "Nila asks: 'তুমি কি জানতা…?' (L280)"
-  },
-  {
-   "id": "S103",
-   "bg": "kitchen",
-   "startFrame": 36600,
-   "endFrame": 36736,
-   "chars": [
-    [
-     "amena",
-     850,
-     930,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1300,
-     950,
-     1.0,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "না মা। যদি জানতাম, তাহলে হয়তো তোর আব্বারে আরও আগে জিগাইতাম।",
-     "from": "left",
-     "char": "amena",
-     "startFrame": 36543,
-     "endFrame": 36631
-    }
-   ],
-   "mouths": [
+    },
     {
      "char": "amena",
      "startFrame": 36543,
      "endFrame": 36631
-    }
-   ],
-   "note": "Amena: 'যদি জানতাম… আগে জিগাইতাম' (L282)"
-  },
-  {
-   "id": "S104",
-   "bg": "kitchen",
-   "startFrame": 36736,
-   "endFrame": 37352,
-   "chars": [
-    [
-     "amena",
-     850,
-     930,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "nila_present",
-     1300,
-     950,
-     1.0,
-     "worry",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+    },
     {
-     "text": "একটা কথা কী জানিস? তোর আব্বা আমাকে বাঁচাইতে গিয়া ধার নিছিল। এই কথা মনে করে আমি এত বছর ওই টাকার কথা ভুলে থাকতে চাইছি। কিন্তু অন্যের জমি নিয়ে নেওয়ার কথা তো আমি জানতাম না।",
-     "from": "right",
      "char": "majid_present",
      "startFrame": 36748,
      "endFrame": 37247
-    }
-   ],
-   "mouths": [],
-   "note": "The loan confession (L284)"
-  },
-  {
-   "id": "S105",
-   "bg": "kitchen",
-   "startFrame": 37352,
-   "endFrame": 37637,
-   "chars": [
-    [
-     "nila_present",
-     900,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "amena",
-     1350,
-     930,
-     0.95,
-     "calm",
-     "left",
-     "front"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
+    },
     {
-     "text": "তুই সত্যি বলছিস। কিন্তু তোর আব্বার কষ্টটাও বুঝিস। মানুষটা সারাজীবন ভাবছে, সবাই তার কাছে সাহায্য চাইব, কেউ তার ভুল ধরবে না।",
-     "from": "right",
      "char": "majid_present",
      "startFrame": 37277,
      "endFrame": 37532
     }
    ],
-   "mouths": [],
-   "note": "Nila holds mother's hand; balanced wisdom (L287)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 35620,
+     "endFrame": 35766,
+     "expr": "neutral"
+    },
+    {
+     "char": "amena",
+     "startFrame": 35620,
+     "endFrame": 35766,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 35866,
+     "endFrame": 36354,
+     "expr": "neutral"
+    },
+    {
+     "char": "amena",
+     "startFrame": 35866,
+     "endFrame": 36354,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 36369,
+     "endFrame": 36495,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 36369,
+     "endFrame": 36495,
+     "expr": "worry"
+    },
+    {
+     "char": "amena",
+     "startFrame": 36543,
+     "endFrame": 36631,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 36543,
+     "endFrame": 36631,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 36748,
+     "endFrame": 37247,
+     "expr": "neutral"
+    },
+    {
+     "char": "amena",
+     "startFrame": 36748,
+     "endFrame": 37247,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 37277,
+     "endFrame": 37532,
+     "expr": "sad"
+    },
+    {
+     "char": "amena",
+     "startFrame": 37277,
+     "endFrame": 37532,
+     "expr": "sad"
+    }
+   ],
+   "note": "Evening kitchen: mother calls Nila beside her (L275)",
+   "actions": {
+    "nila_present": "surprise",
+    "amena": "worry"
+   },
+   "fx": [
+    "surprise"
+   ]
   },
   {
-   "id": "S106",
+   "id": "N101",
    "bg": "kitchen",
-   "startFrame": 37637,
-   "endFrame": 37901,
+   "startFrame": 37714,
+   "endFrame": 37873,
    "chars": [
     [
-     "nila_present",
-     960,
+     "majid_present",
+     640,
      950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
+    [
+     "amena",
+     850,
+     930,
      1.0,
      "sad",
      "right",
+     "front"
+    ],
+    [
+     "nila_present",
+     1300,
+     950,
+     1.0,
+     "neutral",
+     "left",
      "idle"
     ]
    ],
@@ -5099,13 +6506,61 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Nila silent; mother lived inside an unfinished story"
+   "exprAt": [],
+   "note": "Evening kitchen: mother calls Nila beside her (L275)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S107",
+   "id": "N102",
+   "bg": "kitchen",
+   "startFrame": 37873,
+   "endFrame": 37943,
+   "chars": [
+    [
+     "majid_present",
+     640,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ],
+    [
+     "amena",
+     850,
+     930,
+     1.0,
+     "sad",
+     "right",
+     "front"
+    ],
+    [
+     "nila_present",
+     1300,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Evening kitchen: mother calls Nila beside her (L275)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
+  },
+  {
+   "id": "N103",
    "bg": "land",
-   "startFrame": 37901,
-   "endFrame": 38273,
+   "startFrame": 37943,
+   "endFrame": 38013,
    "chars": [
     [
      "shahin",
@@ -5132,13 +6587,54 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Removal day; tin coming down; faces heavy"
+   "exprAt": [],
+   "note": "Removal day; tin coming down; faces heavy",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S108",
+   "id": "N104",
    "bg": "land",
-   "startFrame": 38273,
-   "endFrame": 38713,
+   "startFrame": 38013,
+   "endFrame": 38092,
+   "chars": [
+    [
+     "shahin",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ],
+    [
+     "majid_present",
+     1450,
+     945,
+     0.9,
+     "sad",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {
+    "cowshed_half": true
+   },
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Removal day; tin coming down; faces heavy",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N105",
+   "bg": "land",
+   "startFrame": 38092,
+   "endFrame": 38711,
    "chars": [
     [
      "shahin",
@@ -5165,32 +6661,32 @@
    },
    "bubbles": [
     {
+     "char": "shahin",
      "text": "আব্বা, এই জায়গাটা না থাকলে আমার গরুগুলা রাখব কই?",
-     "from": "left",
-     "char": "shahin",
-     "startFrame": 38251,
-     "endFrame": 38393
+     "startFrame": 38242,
+     "endFrame": 38410,
+     "from": "left"
     },
     {
+     "char": "majid_present",
      "text": "পেছনের জায়গায় ব্যবস্থা কর।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 38408,
-     "endFrame": 38457
+     "startFrame": 38399,
+     "endFrame": 38474,
+     "from": "right"
     },
     {
+     "char": "majid_present",
      "text": "পেছনের জায়গায় এত জায়গা নাই।",
-     "from": "left",
-     "char": "shahin",
-     "startFrame": 38457,
-     "endFrame": 38526
+     "startFrame": 38448,
+     "endFrame": 38543,
+     "from": "right"
     },
     {
-     "text": "তাহলে নতুন করে কিছু ভাবতে হবে।",
-     "from": "right",
      "char": "majid_present",
-     "startFrame": 38526,
-     "endFrame": 38608
+     "text": "তাহলে নতুন করে কিছু ভাবতে হবে।",
+     "startFrame": 38517,
+     "endFrame": 38625,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -5205,7 +6701,7 @@
      "endFrame": 38457
     },
     {
-     "char": "shahin",
+     "char": "majid_present",
      "startFrame": 38457,
      "endFrame": 38526
     },
@@ -5215,13 +6711,65 @@
      "endFrame": 38608
     }
    ],
-   "note": "Dialogue: গরু কোথায় রাখব (L294/296/297/298)"
+   "exprAt": [
+    {
+     "char": "shahin",
+     "startFrame": 38251,
+     "endFrame": 38393,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 38251,
+     "endFrame": 38393,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 38408,
+     "endFrame": 38457,
+     "expr": "neutral"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 38408,
+     "endFrame": 38457,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 38457,
+     "endFrame": 38526,
+     "expr": "neutral"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 38457,
+     "endFrame": 38526,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 38526,
+     "endFrame": 38608,
+     "expr": "neutral"
+    },
+    {
+     "char": "shahin",
+     "startFrame": 38526,
+     "endFrame": 38608,
+     "expr": "worry"
+    }
+   ],
+   "note": "Dialogue: গরু কোথায় রাখব (L294/296/297/298)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S109",
+   "id": "N106",
    "bg": "spotlight",
-   "startFrame": 38713,
-   "endFrame": 39082,
+   "startFrame": 38711,
+   "endFrame": 38858,
    "chars": [
     [
      "nila_present",
@@ -5237,16 +6785,19 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Nila absent but knows: truth didn't fix everything"
+   "exprAt": [],
+   "note": "Nila absent but knows: truth didn't fix everything",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S110",
+   "id": "N107",
    "bg": "home_ext",
-   "startFrame": 39082,
-   "endFrame": 39356,
+   "startFrame": 38858,
+   "endFrame": 40133,
    "chars": [
     [
-     "majid_present",
+     "kuddus",
      850,
      950,
      1.0,
@@ -5255,11 +6806,11 @@
      "front"
     ],
     [
-     "kuddus",
+     "majid_present",
      1400,
      950,
      0.95,
-     "neutral",
+     "sad",
      "left",
      "idle"
     ]
@@ -5268,162 +6819,115 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "কুদ্দুস, আগের সেই টাকাটা আমি পুরো শোধ করতে পারি নাই। এখনো কিছু বাকি আছে।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 39108,
-     "endFrame": 39251
-    }
-   ],
-   "mouths": [
+     "startFrame": 39099,
+     "endFrame": 39267,
+     "from": "right"
+    },
     {
      "char": "majid_present",
-     "startFrame": 39108,
-     "endFrame": 39251
-    }
-   ],
-   "note": "Evening: Majid speaks of remaining debt (L303)"
-  },
-  {
-   "id": "S111",
-   "bg": "home_ext",
-   "startFrame": 39356,
-   "endFrame": 39679,
-   "chars": [
-    [
-     "kuddus",
-     850,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "majid_present",
-     1400,
-     950,
-     0.95,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "সেই কথা থাক। জমির হিসাব আর টাকার হিসাব এক কইরেন না। আমি টাকা ধার দিছিলাম, জমি দিই নাই।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 39353,
-     "endFrame": 39574
-    }
-   ],
-   "mouths": [
+     "startFrame": 39344,
+     "endFrame": 39591,
+     "from": "right"
+    },
     {
      "char": "majid_present",
-     "startFrame": 39353,
-     "endFrame": 39574
-    }
-   ],
-   "note": "Kuddus: 'জমির হিসাব আর টাকার হিসাব এক না' (L305)"
-  },
-  {
-   "id": "S112",
-   "bg": "home_ext",
-   "startFrame": 39679,
-   "endFrame": 39737,
-   "chars": [
-    [
-     "majid_present",
-     960,
-     950,
-     1.0,
-     "sad",
-     "left",
-     "idle"
-    ],
-    [
-     "kuddus",
-     1400,
-     950,
-     0.9,
-     "sad",
-     "right",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "বুঝছি।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 39589,
-     "endFrame": 39632
-    }
-   ],
-   "mouths": [
+     "startFrame": 39580,
+     "endFrame": 39648,
+     "from": "right"
+    },
     {
      "char": "majid_present",
-     "startFrame": 39589,
-     "endFrame": 39632
-    }
-   ],
-   "note": "Majid nods: 'বুঝছি।' (L307)"
-  },
-  {
-   "id": "S113",
-   "bg": "home_ext",
-   "startFrame": 39737,
-   "endFrame": 40078,
-   "chars": [
-    [
-     "kuddus",
-     850,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "majid_present",
-     1400,
-     950,
-     0.95,
-     "sad",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
      "text": "আপনার বউয়ের চিকিৎসার সময় টাকা দিছিলাম। ওই সময় আপনে আমার বন্ধু ছিলেন। এখনো শত্রু ভাবি না। কিন্তু এই কাজটা আমি কোনোদিন ভুলতে পারব না।",
-     "from": "right",
-     "char": "majid_present",
-     "startFrame": 39675,
-     "endFrame": 39973
+     "startFrame": 39666,
+     "endFrame": 39990,
+     "from": "right"
     }
    ],
    "mouths": [
+    {
+     "char": "majid_present",
+     "startFrame": 39108,
+     "endFrame": 39251
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 39353,
+     "endFrame": 39574
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 39589,
+     "endFrame": 39632
+    },
     {
      "char": "majid_present",
      "startFrame": 39675,
      "endFrame": 39973
     }
    ],
-   "note": "Kuddus: 'এই কাজটা কোনোদিন ভুলতে পারব না' (L309)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 39108,
+     "endFrame": 39251,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 39108,
+     "endFrame": 39251,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 39353,
+     "endFrame": 39574,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 39353,
+     "endFrame": 39574,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 39589,
+     "endFrame": 39632,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 39589,
+     "endFrame": 39632,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 39675,
+     "endFrame": 39973,
+     "expr": "neutral"
+    },
+    {
+     "char": "kuddus",
+     "startFrame": 39675,
+     "endFrame": 39973,
+     "expr": "worry"
+    }
+   ],
+   "note": "Kuddus: 'জমির হিসাব আর টাকার হিসাব এক না' (L305)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S114",
+   "id": "N108",
    "bg": "home_ext",
-   "startFrame": 40078,
-   "endFrame": 40770,
+   "startFrame": 40133,
+   "endFrame": 40665,
    "chars": [
     [
      "majid_present",
@@ -5433,27 +6937,137 @@
      "sad",
      "right",
      "idle"
+    ],
+    [
+     "kuddus",
+     1280,
+     950,
+     1.0,
+     "neutral",
+     "right",
+     "idle"
     ]
    ],
    "overlay": "vignette",
    "props": {},
    "bubbles": [
     {
+     "char": "kuddus",
      "text": "মজিদ ভাই, জমিটা ফিরত পাইছি। কিন্তু আগের মতো আপনার বাড়িতে আইসা চা খাওয়ার অভ্যাসটা আর হবে কি না, জানি না।",
-     "from": "right",
+     "startFrame": 40177,
+     "endFrame": 40533,
+     "from": "right"
+    }
+   ],
+   "mouths": [
+    {
      "char": "kuddus",
      "startFrame": 40186,
      "endFrame": 40516
     }
    ],
-   "mouths": [],
-   "note": "Kuddus' last look back (L312 bubble); Majid alone on veranda"
+   "exprAt": [
+    {
+     "char": "kuddus",
+     "startFrame": 40186,
+     "endFrame": 40516,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 40186,
+     "endFrame": 40516,
+     "expr": "worry"
+    }
+   ],
+   "note": "Kuddus' last look back (L312 bubble); Majid alone on veranda",
+   "actions": {
+    "majid_present": "tea"
+   },
+   "fx": []
   },
   {
-   "id": "S115",
+   "id": "N109",
    "bg": "home_ext",
-   "startFrame": 40770,
-   "endFrame": 41255,
+   "startFrame": 40665,
+   "endFrame": 40819,
+   "chars": [
+    [
+     "majid_present",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Kuddus' last look back (L312 bubble); Majid alone on veranda",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N110",
+   "bg": "home_ext",
+   "startFrame": 40819,
+   "endFrame": 40973,
+   "chars": [
+    [
+     "majid_present",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Kuddus' last look back (L312 bubble); Majid alone on veranda",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N111",
+   "bg": "home_ext",
+   "startFrame": 40973,
+   "endFrame": 41219,
+   "chars": [
+    [
+     "majid_present",
+     960,
+     950,
+     1.0,
+     "sad",
+     "right",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Kuddus' last look back (L312 bubble); Majid alone on veranda",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
+  },
+  {
+   "id": "N112",
+   "bg": "home_ext",
+   "startFrame": 41219,
+   "endFrame": 41278,
    "chars": [
     [
      "nila_present",
@@ -5487,13 +7101,18 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Two months later: Nila visits with daughter"
+   "exprAt": [],
+   "note": "Two months later: Nila visits with daughter",
+   "actions": {
+    "nila_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S116",
+   "id": "N113",
    "bg": "home_ext",
-   "startFrame": 41255,
-   "endFrame": 41544,
+   "startFrame": 41278,
+   "endFrame": 41510,
    "chars": [
     [
      "majid_present",
@@ -5518,11 +7137,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "আয় মা।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 41378,
-     "endFrame": 41439
+     "text": "আয় মা।",
+     "startFrame": 41369,
+     "endFrame": 41455,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -5532,13 +7151,65 @@
      "endFrame": 41439
     }
    ],
-   "note": "Majid cutting dry guava branches; 'আয় মা।' (L321)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 41378,
+     "endFrame": 41439,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 41378,
+     "endFrame": 41439,
+     "expr": "worry"
+    }
+   ],
+   "note": "Majid cutting dry guava branches; 'আয় মা।' (L321)",
+   "actions": {
+    "majid_present": "sit"
+   },
+   "fx": []
   },
   {
-   "id": "S117",
+   "id": "N114",
    "bg": "home_ext",
-   "startFrame": 41544,
-   "endFrame": 41868,
+   "startFrame": 41510,
+   "endFrame": 41606,
+   "chars": [
+    [
+     "majid_present",
+     900,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "front"
+    ],
+    [
+     "nila_present",
+     1350,
+     950,
+     1.0,
+     "neutral",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Majid cutting dry guava branches; 'আয় মা।' (L321)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N115",
+   "bg": "home_ext",
+   "startFrame": 41606,
+   "endFrame": 41763,
    "chars": [
     [
      "majid_present",
@@ -5565,11 +7236,11 @@
    },
    "bubbles": [
     {
-     "text": "খা।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 41680,
-     "endFrame": 41695
+     "text": "খা।",
+     "startFrame": 41671,
+     "endFrame": 41711,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -5579,13 +7250,29 @@
      "endFrame": 41695
     }
    ],
-   "note": "One word; guava offered (L325 'খা।'); Nila takes it"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 41680,
+     "endFrame": 41695,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 41680,
+     "endFrame": 41695,
+     "expr": "worry"
+    }
+   ],
+   "note": "One word; guava offered (L325 'খা।'); Nila takes it",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S118",
+   "id": "N116",
    "bg": "home_ext",
-   "startFrame": 41868,
-   "endFrame": 42255,
+   "startFrame": 41763,
+   "endFrame": 41967,
    "chars": [
     [
      "majid_present",
@@ -5610,32 +7297,11 @@
    "props": {},
    "bubbles": [
     {
-     "text": "শাহিন এখনো তোর সঙ্গে কথা কয় না?",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 41827,
-     "endFrame": 41911
-    },
-    {
-     "text": "কথা কয়। তবে আগের মতো না।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 42002,
-     "endFrame": 42041
-    },
-    {
-     "text": "রাগ কইরা আছে।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 42041,
-     "endFrame": 42135
-    },
-    {
-     "text": "থাকুক। সময় লাগব।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 42135,
-     "endFrame": 42150
+     "text": "শাহিন এখনো তোর সঙ্গে কথা কয় না?",
+     "startFrame": 41818,
+     "endFrame": 41928,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -5643,7 +7309,77 @@
      "char": "majid_present",
      "startFrame": 41827,
      "endFrame": 41911
+    }
+   ],
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 41827,
+     "endFrame": 41911,
+     "expr": "worry"
     },
+    {
+     "char": "nila_present",
+     "startFrame": 41827,
+     "endFrame": 41911,
+     "expr": "worry"
+    }
+   ],
+   "note": "Shahin talk (L328/330/331/332)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N117",
+   "bg": "home_ext",
+   "startFrame": 41967,
+   "endFrame": 42182,
+   "chars": [
+    [
+     "majid_present",
+     900,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "front"
+    ],
+    [
+     "nila_present",
+     1300,
+     950,
+     1.0,
+     "calm",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [
+    {
+     "char": "nila_present",
+     "text": "কথা কয়। তবে আগের মতো না।",
+     "startFrame": 41993,
+     "endFrame": 42058,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "রাগ কইরা আছে।",
+     "startFrame": 42032,
+     "endFrame": 42152,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "থাকুক। সময় লাগব।",
+     "startFrame": 42126,
+     "endFrame": 42166,
+     "from": "right"
+    }
+   ],
+   "mouths": [
     {
      "char": "nila_present",
      "startFrame": 42002,
@@ -5660,13 +7396,91 @@
      "endFrame": 42150
     }
    ],
-   "note": "Shahin talk (L328/330/331/332)"
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 42002,
+     "endFrame": 42041,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42002,
+     "endFrame": 42041,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42041,
+     "endFrame": 42135,
+     "expr": "angry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42041,
+     "endFrame": 42135,
+     "expr": "sad"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42135,
+     "endFrame": 42150,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42135,
+     "endFrame": 42150,
+     "expr": "worry"
+    }
+   ],
+   "note": "Shahin talk (L328/330/331/332)",
+   "actions": {
+    "majid_present": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S119",
+   "id": "N118",
+   "bg": "home_ext",
+   "startFrame": 42182,
+   "endFrame": 42255,
+   "chars": [
+    [
+     "majid_present",
+     900,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "front"
+    ],
+    [
+     "nila_present",
+     1300,
+     950,
+     1.0,
+     "calm",
+     "left",
+     "front"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Shahin talk (L328/330/331/332)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N119",
    "bg": "home_ext",
    "startFrame": 42255,
-   "endFrame": 42653,
+   "endFrame": 43461,
    "chars": [
     [
      "majid_present",
@@ -5691,25 +7505,46 @@
    "props": {},
    "bubbles": [
     {
+     "char": "majid_present",
      "text": "তুই কি আমার ওপর রাগ কইরা আছিস?",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 42303,
-     "endFrame": 42432
+     "startFrame": 42294,
+     "endFrame": 42448,
+     "from": "left"
     },
     {
+     "char": "nila_present",
      "text": "রাগ করি নাই আব্বা।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 42447,
-     "endFrame": 42500
+     "startFrame": 42438,
+     "endFrame": 42517,
+     "from": "right"
     },
     {
-     "text": "তাহলে এতদিন আসিস নাই কেন?",
-     "from": "right",
      "char": "nila_present",
-     "startFrame": 42500,
-     "endFrame": 42548
+     "text": "তাহলে এতদিন আসিস নাই কেন?",
+     "startFrame": 42491,
+     "endFrame": 42564,
+     "from": "right"
+    },
+    {
+     "char": "nila_present",
+     "text": "আপনার সামনে আসলে ওই রাতটার কথা মনে পড়ে। আপনি আমাকে বলছিলেন বড়দের হিসাব বুঝতে নাই। আমি তখন বুঝি নাই। এখন বুঝি।",
+     "startFrame": 42646,
+     "endFrame": 42993,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "তুই কি মনে করস, আমি ইচ্ছা কইরা খারাপ মানুষ হইছি?",
+     "startFrame": 43036,
+     "endFrame": 43228,
+     "from": "left"
+    },
+    {
+     "char": "nila_present",
+     "text": "আমি জানি না আব্বা। কিন্তু ওই কাজটা ঠিক হয় নাই।",
+     "startFrame": 43286,
+     "endFrame": 43411,
+     "from": "right"
     }
    ],
    "mouths": [
@@ -5727,60 +7562,110 @@
      "char": "nila_present",
      "startFrame": 42500,
      "endFrame": 42548
-    }
-   ],
-   "note": "Branch laid down; 'তুই কি আমার ওপর রাগ কইরা আছিস?' (L335/337/338)"
-  },
-  {
-   "id": "S120",
-   "bg": "home_ext",
-   "startFrame": 42653,
-   "endFrame": 43082,
-   "chars": [
-    [
-     "nila_present",
-     900,
-     950,
-     1.0,
-     "sad",
-     "right",
-     "front"
-    ],
-    [
-     "majid_present",
-     1350,
-     950,
-     0.95,
-     "worry",
-     "left",
-     "idle"
-    ]
-   ],
-   "overlay": "vignette",
-   "props": {},
-   "bubbles": [
-    {
-     "text": "আপনার সামনে আসলে ওই রাতটার কথা মনে পড়ে। আপনি আমাকে বলছিলেন বড়দের হিসাব বুঝতে নাই। আমি তখন বুঝি নাই। এখন বুঝি।",
-     "from": "left",
-     "char": "nila_present",
-     "startFrame": 42655,
-     "endFrame": 42977
-    }
-   ],
-   "mouths": [
+    },
     {
      "char": "nila_present",
      "startFrame": 42655,
      "endFrame": 42977
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 43045,
+     "endFrame": 43212
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 43295,
+     "endFrame": 43395
     }
    ],
-   "note": "Nila's honest answer (L341)"
+   "exprAt": [
+    {
+     "char": "majid_present",
+     "startFrame": 42303,
+     "endFrame": 42432,
+     "expr": "angry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42303,
+     "endFrame": 42432,
+     "expr": "sad"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42447,
+     "endFrame": 42500,
+     "expr": "angry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42447,
+     "endFrame": 42500,
+     "expr": "sad"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42500,
+     "endFrame": 42548,
+     "expr": "shock"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42500,
+     "endFrame": 42548,
+     "expr": "shock"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 42655,
+     "endFrame": 42977,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 42655,
+     "endFrame": 42977,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 43045,
+     "endFrame": 43212,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 43045,
+     "endFrame": 43212,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_present",
+     "startFrame": 43295,
+     "endFrame": 43395,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 43295,
+     "endFrame": 43395,
+     "expr": "worry"
+    }
+   ],
+   "note": "Branch laid down; 'তুই কি আমার ওপর রাগ কইরা আছিস?' (L335/337/338)",
+   "actions": {
+    "majid_present": "anger"
+   },
+   "fx": [
+    "angermark"
+   ]
   },
   {
-   "id": "S121",
+   "id": "N120",
    "bg": "home_ext",
-   "startFrame": 43082,
-   "endFrame": 43500,
+   "startFrame": 43461,
+   "endFrame": 43540,
    "chars": [
     [
      "majid_present",
@@ -5803,41 +7688,18 @@
    ],
    "overlay": "vignette",
    "props": {},
-   "bubbles": [
-    {
-     "text": "তুই কি মনে করস, আমি ইচ্ছা কইরা খারাপ মানুষ হইছি?",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 43045,
-     "endFrame": 43212
-    },
-    {
-     "text": "আমি জানি না আব্বা। কিন্তু ওই কাজটা ঠিক হয় নাই।",
-     "from": "right",
-     "char": "nila_present",
-     "startFrame": 43295,
-     "endFrame": 43395
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 43045,
-     "endFrame": 43212
-    },
-    {
-     "char": "nila_present",
-     "startFrame": 43295,
-     "endFrame": 43395
-    }
-   ],
-   "note": "'ইচ্ছা কইরা খারাপ মানুষ হইছি?' (L343); 'কাজটা ঠিক হয় নাই' (L345)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "'ইচ্ছা কইরা খারাপ মানুষ হইছি?' (L343); 'কাজটা ঠিক হয় নাই' (L345)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S122",
+   "id": "N121",
    "bg": "home_ext",
-   "startFrame": 43500,
-   "endFrame": 43900,
+   "startFrame": 43540,
+   "endFrame": 43883,
    "chars": [
     [
      "majid_present",
@@ -5862,18 +7724,18 @@
    "props": {},
    "bubbles": [
     {
-     "text": "ওর জন্য চা দাও তো।",
-     "from": "right",
      "char": "amena",
-     "startFrame": 43707,
-     "endFrame": 43722
+     "text": "ওর জন্য চা দাও তো।",
+     "startFrame": 43698,
+     "endFrame": 43738,
+     "from": "right"
     },
     {
-     "text": "চা হইতেছে।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 43780,
-     "endFrame": 43795
+     "text": "চা হইতেছে।",
+     "startFrame": 43771,
+     "endFrame": 43811,
+     "from": "left"
     }
    ],
    "mouths": [
@@ -5888,12 +7750,74 @@
      "endFrame": 43795
     }
    ],
-   "note": "Tea call (L348); kitchen reply (L350)"
+   "exprAt": [
+    {
+     "char": "amena",
+     "startFrame": 43707,
+     "endFrame": 43722,
+     "expr": "neutral"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 43707,
+     "endFrame": 43722,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 43780,
+     "endFrame": 43795,
+     "expr": "neutral"
+    },
+    {
+     "char": "amena",
+     "startFrame": 43780,
+     "endFrame": 43795,
+     "expr": "worry"
+    }
+   ],
+   "note": "Tea call (L348); kitchen reply (L350)",
+   "actions": {},
+   "fx": []
   },
   {
-   "id": "S123",
+   "id": "N122",
    "bg": "home_ext",
-   "startFrame": 43900,
+   "startFrame": 43883,
+   "endFrame": 44053,
+   "chars": [
+    [
+     "majid_present",
+     900,
+     950,
+     1.0,
+     "calm",
+     "right",
+     "gesture"
+    ],
+    [
+     "amena",
+     1500,
+     940,
+     0.85,
+     "calm",
+     "left",
+     "idle"
+    ]
+   ],
+   "overlay": "vignette",
+   "props": {},
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Tea call (L348); kitchen reply (L350)",
+   "actions": {},
+   "fx": []
+  },
+  {
+   "id": "N123",
+   "bg": "home_ext",
+   "startFrame": 44053,
    "endFrame": 44173,
    "chars": [
     [
@@ -5910,13 +7834,18 @@
    "props": {},
    "bubbles": [],
    "mouths": [],
-   "note": "Cutting guava again; not all words ever end"
+   "exprAt": [],
+   "note": "Cutting guava again; not all words ever end",
+   "actions": {
+    "majid_present": "walk"
+   },
+   "fx": []
   },
   {
-   "id": "S124",
+   "id": "N124",
    "bg": "land",
    "startFrame": 44173,
-   "endFrame": 44598,
+   "endFrame": 44436,
    "chars": [
     [
      "majid_present",
@@ -5943,17 +7872,22 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Months later: granddaughter walks with dadu past the land"
+   "exprAt": [],
+   "note": "Months later: granddaughter walks with dadu past the land",
+   "actions": {
+    "majid_present": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S125",
+   "id": "N125",
    "bg": "land",
-   "startFrame": 44598,
-   "endFrame": 44969,
+   "startFrame": 44436,
+   "endFrame": 45145,
    "chars": [
     [
      "nila_daughter",
-     1250,
+     800,
      950,
      1.15,
      "neutral",
@@ -5962,12 +7896,21 @@
     ],
     [
      "majid_present",
-     900,
+     950,
      950,
      1.0,
      "calm",
      "right",
      "front"
+    ],
+    [
+     "nila_present",
+     1560,
+     950,
+     1.15,
+     "shock",
+     "right",
+     "idle"
     ]
    ],
    "overlay": "vignette",
@@ -5976,49 +7919,61 @@
    },
    "bubbles": [
     {
+     "char": "nila_present",
      "text": "দাদু, এই খুঁটিগুলা লাল সুতা দিয়া বাঁধছ কেন?",
-     "from": "right",
+     "startFrame": 44484,
+     "endFrame": 44629,
+     "from": "right"
+    },
+    {
+     "char": "majid_present",
+     "text": "মাপ ঠিক রাখার জন্য।",
+     "startFrame": 44646,
+     "endFrame": 44748,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "খুঁটি কি নড়ে যায়?",
+     "startFrame": 44722,
+     "endFrame": 44763,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "নড়ে।",
+     "startFrame": 44738,
+     "endFrame": 44778,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "তাহলে আবার পুঁতে দিতে হয়?",
+     "startFrame": 44752,
+     "endFrame": 44880,
+     "from": "left"
+    },
+    {
+     "char": "majid_present",
+     "text": "হ, আবার ঠিক জায়গায় পুঁতে দিতে হয়।",
+     "startFrame": 44903,
+     "endFrame": 45068,
+     "from": "left"
+    }
+   ],
+   "mouths": [
+    {
      "char": "nila_present",
      "startFrame": 44493,
      "endFrame": 44612
     },
     {
-     "text": "মাপ ঠিক রাখার জন্য।",
-     "from": "left",
      "char": "majid_present",
      "startFrame": 44655,
      "endFrame": 44732
     },
     {
-     "text": "খুঁটি কি নড়ে যায়?",
-     "from": "right",
-     "char": "nila_daughter",
-     "startFrame": 44732,
-     "endFrame": 44746
-    },
-    {
-     "text": "নড়ে।",
-     "from": "left",
      "char": "majid_present",
-     "startFrame": 44746,
-     "endFrame": 44762
-    },
-    {
-     "text": "তাহলে আবার পুঁতে দিতে হয়?",
-     "from": "right",
-     "char": "nila_daughter",
-     "startFrame": 44762,
-     "endFrame": 44864
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 44655,
-     "endFrame": 44732
-    },
-    {
-     "char": "nila_daughter",
      "startFrame": 44732,
      "endFrame": 44746
     },
@@ -6028,18 +7983,101 @@
      "endFrame": 44762
     },
     {
-     "char": "nila_daughter",
+     "char": "majid_present",
      "startFrame": 44762,
      "endFrame": 44864
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44912,
+     "endFrame": 45051
     }
    ],
-   "note": "Red-string questions (L357/359/360/361/362)"
+   "exprAt": [
+    {
+     "char": "nila_present",
+     "startFrame": 44493,
+     "endFrame": 44612,
+     "expr": "shock"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44493,
+     "endFrame": 44612,
+     "expr": "shock"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44655,
+     "endFrame": 44732,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44655,
+     "endFrame": 44732,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44732,
+     "endFrame": 44746,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44732,
+     "endFrame": 44746,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44746,
+     "endFrame": 44762,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44746,
+     "endFrame": 44762,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44762,
+     "endFrame": 44864,
+     "expr": "worry"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44762,
+     "endFrame": 44864,
+     "expr": "worry"
+    },
+    {
+     "char": "majid_present",
+     "startFrame": 44912,
+     "endFrame": 45051,
+     "expr": "neutral"
+    },
+    {
+     "char": "nila_daughter",
+     "startFrame": 44912,
+     "endFrame": 45051,
+     "expr": "worry"
+    }
+   ],
+   "note": "Red-string questions (L357/359/360/361/362)",
+   "actions": {
+    "nila_daughter": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S126",
+   "id": "N126",
    "bg": "land",
-   "startFrame": 44969,
-   "endFrame": 45156,
+   "startFrame": 45145,
+   "endFrame": 45251,
    "chars": [
     [
      "majid_present",
@@ -6048,7 +8086,7 @@
      1.0,
      "calm",
      "left",
-     "front"
+     "idle"
     ],
     [
      "nila_daughter",
@@ -6062,30 +8100,22 @@
    ],
    "overlay": "vignette",
    "props": {
-    "stakes_red": true
+    "stakes_red": true,
+    "string_sway": true
    },
-   "bubbles": [
-    {
-     "text": "হ, আবার ঠিক জায়গায় পুঁতে দিতে হয়।",
-     "from": "left",
-     "char": "majid_present",
-     "startFrame": 44912,
-     "endFrame": 45051
-    }
-   ],
-   "mouths": [
-    {
-     "char": "majid_present",
-     "startFrame": 44912,
-     "endFrame": 45051
-    }
-   ],
-   "note": "Pause; 'হ, আবার ঠিক জায়গায় পুঁতে দিতে হয়' (L365)"
+   "bubbles": [],
+   "mouths": [],
+   "exprAt": [],
+   "note": "Final: hand in hand; string sways, stake doesn't",
+   "actions": {
+    "majid_present": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S127",
+   "id": "N127",
    "bg": "land",
-   "startFrame": 45156,
+   "startFrame": 45251,
    "endFrame": 45404,
    "chars": [
     [
@@ -6114,21 +8144,45 @@
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Final: hand in hand; string sways, stake doesn't"
+   "exprAt": [],
+   "note": "Final: hand in hand; string sways, stake doesn't",
+   "actions": {
+    "majid_present": "dig"
+   },
+   "fx": []
   },
   {
-   "id": "S128",
+   "id": "N128",
    "bg": "caption",
    "startFrame": 45404,
    "endFrame": 45494,
    "chars": [],
    "overlay": "none",
    "props": {
-    "caption": "গল্প শেষ"
+    "caption": "কিছু সীমানা মাটিতে থাকে, কিছু মনে।",
+    "caption_window": [
+     45416,
+     45494
+    ]
    },
    "bubbles": [],
    "mouths": [],
-   "note": "Moral caption card (black + cream text)"
+   "exprAt": [],
+   "note": "Moral caption card (black + cream text)",
+   "actions": {},
+   "fx": []
   }
- ]
+ ],
+ "ambience_map": {
+  "tribunal": "outdoor",
+  "land": "outdoor",
+  "home_ext": "outdoor",
+  "night_land": "night",
+  "tea_shop": "shop",
+  "kitchen": "kitchen",
+  "home_int": "room",
+  "kuddus_home": "room",
+  "nila_room": "room",
+  "spotlight": "none"
+ }
 }

@@ -6,8 +6,6 @@ import {
   TeaShop_G, NilaRoom_G, Kitchen_G, NightLand_G, SpotlightFrame_G,
 } from '../environments/Backgrounds';
 import { Character, CHARACTERS, CharacterSpec } from '../characters/Character';
-
-const charHeight = (id: string, sc: number): number => ((CHARACTERS as Record<string, CharacterSpec>)[id]?.height ?? 420) * sc;
 import {
   SpeechBubbleSVG, TitleCardSVG, BannerSVG, CaptionCardSVG,
   NightOverlaySVG, SpotlightOverlaySVG, VignetteSVG, RainOverlaySVG,
@@ -27,14 +25,10 @@ const SET_MAP: Record<string, React.FC<any>> = {
   spotlight: SpotlightFrame_G,
 };
 
-// v2: scenes where the narrator names an object the plan missed → show it
-const EXTRA_PROPS: Record<string, string[]> = {
-  S007: ['map_open'],     // "Amin unrolls old map (map prop)" — plan gap
-  S114: ['guava_fruit'],  // "Cutting guava again"
-  S123: ['guava_fruit'],  // "Cutting guava again; not all words ever end"
-};
+const charHeight = (id: string, sc: number): number =>
+  ((CHARACTERS as Record<string, CharacterSpec>)[id]?.height ?? 420) * sc;
 
-// ---------------- texture defs (fabric + surfaces; style-flat, low contrast) ----------------
+// ---------------- texture defs ----------------
 export const TextureDefs: React.FC = () => (
   <defs>
     <pattern id="p_weave" width={14} height={14} patternUnits="userSpaceOnUse">
@@ -51,7 +45,7 @@ export const TextureDefs: React.FC = () => (
   </defs>
 );
 
-// ---------------- props (scene-specific SVG objects) ----------------
+// ---------------- props ----------------
 const Stake: React.FC<{ x: number; y?: number; h?: number; notch?: boolean; red?: boolean; sway?: boolean; frame?: number }> = ({ x, y = 950, h = 170, notch, red, sway, frame = 0 }) => (
   <g transform={`translate(${x}, ${y})`}>
     <g transform={sway ? `rotate(${Math.sin(frame / 26) * 2.2}, 0, -${h})` : undefined}>
@@ -135,6 +129,15 @@ const Cowshed: React.FC<{ x: number; y: number; s?: number; half?: boolean }> = 
   </g>
 );
 
+// dig mound (fresh soil where digging happens)
+const DigMound: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <path d="M -34 0 Q -20 -18 0 -20 Q 20 -18 34 0 Z" fill="#8A6A45" stroke={OUTLINE} strokeWidth={3} />
+    <ellipse cx={-14} cy={-8} rx={5} ry={2.5} fill="#6E5334" opacity={0.7} />
+    <ellipse cx={8} cy={-12} rx={4} ry={2} fill="#6E5334" opacity={0.7} />
+  </g>
+);
+
 const Props: React.FC<{ name: string; frame: number }> = ({ name, frame }) => {
   switch (name) {
     case 'stakes_red':
@@ -174,41 +177,137 @@ const Props: React.FC<{ name: string; frame: number }> = ({ name, frame }) => {
   }
 };
 
-// ---------------- v2 camera: subtle push-ins + hard-cut reframes (user-directed) ----------------
+// ---------------- v3 SHOT ENGINE: dialogue-driven cutting ----------------
 interface Cam { s: number; px: number; py: number }
+interface Shot { f0: number; f1: number; cam: Cam; kind: string }
 const IDENTITY_CAM: Cam = { s: 1, px: 960, py: 540 };
-const camTransform = (c: Cam) =>
-  c.s === 1 ? undefined : `translate(${c.px}, ${c.py}) scale(${c.s}) translate(${-c.px}, ${-c.py})`;
+
 const camApply = (c: Cam, x: number, y: number): [number, number] =>
   [(x - c.px) * c.s + c.px, (y - c.py) * c.s + c.py];
 
-const getCam = (scene: any, fis: number, speakerXNow: number | null): Cam => {
-  const dur = scene.endFrame - scene.startFrame;
-  if (scene.props.title || scene.props.caption) return IDENTITY_CAM;
-  if (dur >= 600) {
-    // long scene: hard-cut reframe wide → medium (speaker) → wide; keeps hard-cut grammar
-    const t = fis / dur;
-    if (t > 0.38 && t < 0.72) {
-      const px = speakerXNow !== null ? Math.min(Math.max(speakerXNow * 0.55 + 960 * 0.45, 780), 1140) : 960;
-      return { s: 1.30, px, py: 580 };
-    }
-    return IDENTITY_CAM;
-  }
-  if (dur >= 300 && (scene.bubbles?.length ?? 0) > 0) {
-    // dialogue scene: slow eased push toward the conversation
-    const p = Math.min(1, Math.max(0, fis / dur));
-    const s = 1 + 0.05 * (0.5 - 0.5 * Math.cos(Math.PI * p));
-    const xs = (scene.mouths || [])
-      .map((w: any) => scene.chars.find((c: any) => c[0] === w.char)?.[1])
-      .filter((v: any): v is number => typeof v === 'number');
-    const focus = xs.length ? xs.reduce((a: number, b: number) => a + b, 0) / xs.length : 960;
-    const px = Math.min(Math.max(focus * 0.4 + 960 * 0.6, 700), 1220);
-    return { s, px, py: 660 };
-  }
-  return IDENTITY_CAM;
+// cutaway focus points per bg (props/detail regions)
+const CUTAWAY_POINTS: Record<string, Array<[number, number]>> = {
+  tribunal: [[1290, 830], [420, 420], [260, 480], [1520, 900]],
+  home_ext: [[900, 560], [1510, 600], [140, 640], [1290, 640]],
+  home_int: [[1390, 590], [900, 360], [400, 620], [1230, 740]],
+  land: [[1620, 560], [240, 700], [980, 700]],
+  kuddus_home: [[700, 400], [1170, 740], [1560, 340]],
+  tea_shop: [[430, 430], [1200, 620], [1550, 260]],
+  nila_room: [[1400, 320], [900, 550], [380, 320]],
+  kitchen: [[1250, 580], [350, 260], [1560, 240]],
+  night_land: [[920, 660]],
+  spotlight: [[960, 520]],
 };
 
-// ---------------- v2 character-on-scene: walk-in, visemes, blink, eye contact, gestures ----------------
+const computeShots = (scene: any): Shot[] => {
+  const s0 = scene.startFrame, s1 = scene.endFrame;
+  const dur = s1 - s0;
+  const shots: Shot[] = [];
+  const bub = [...(scene.bubbles || [])].sort((a, b) => a.startFrame - b.startFrame);
+  const chars = scene.chars || [];
+
+  const focusOf = (cid: string): { x: number; y: number; H: number } | null => {
+    const c = chars.find((c: any) => c[0] === cid);
+    if (!c) return null;
+    const [id, x, y, sc] = c;
+    return { x, y, H: charHeight(id, sc) };
+  };
+  const listenerOf = (cid: string): { x: number; y: number; H: number } | null => {
+    const others = chars.filter((c: any) => c[0] !== cid);
+    if (!others.length) return null;
+    const sp = focusOf(cid);
+    if (!sp) return null;
+    others.sort((a: any, b: any) => Math.abs(a[1] - sp.x) - Math.abs(b[1] - sp.x));
+    const [id, x, y, sc] = others[0];
+    return { x, y, H: charHeight(id, sc) };
+  };
+  const camMS = (f: { x: number; y: number; H: number }): Cam => ({ s: 1.5, px: f.x, py: f.y - f.H * 0.52 });
+  const camCU = (f: { x: number; y: number; H: number }): Cam => ({ s: 2.0, px: f.x, py: f.y - f.H * 0.80 });
+  const camOS = (f: { x: number; y: number; H: number }, l: { x: number; y: number; H: number }): Cam => ({
+    s: 1.7, px: (f.x + l.x * 1.6) / 2.6, py: l.y - l.H * 0.42,
+  });
+
+  let cursor = s0;
+  let di = 0;
+  const nextGap = (): number => (di < bub.length ? bub[di].startFrame - cursor : s1 - cursor);
+
+  // establishing wide (min 55f)
+  const est = Math.min(55, Math.max(30, Math.floor(dur * 0.15)));
+  if (cursor + est < (bub[0]?.startFrame ?? s1)) {
+    shots.push({ f0: cursor, f1: cursor + est, cam: IDENTITY_CAM, kind: 'WIDE' });
+    cursor += est;
+  }
+
+  while (cursor < s1) {
+    if (di < bub.length && bub[di].startFrame <= cursor + 4) {
+      // dialogue shot(s)
+      const b = bub[di];
+      const sp = focusOf(b.char);
+      const ls = listenerOf(b.char);
+      const bEnd = Math.min(b.endFrame, s1);
+      const kind = di % 3 === 2 && ls ? 'CU' : ls && di % 2 === 1 ? 'OS' : 'MS';
+      let cam = IDENTITY_CAM;
+      if (sp) {
+        if (kind === 'CU') cam = camCU(sp);
+        else if (kind === 'OS' && ls) cam = camOS(sp, ls);
+        else cam = camMS(sp);
+      }
+      const f0 = Math.max(cursor, b.startFrame - 3);
+      let f1 = Math.min(bEnd - 2, s1);
+      if (f1 - f0 < 30) f1 = Math.min(f0 + 30, s1);
+      shots.push({ f0, f1, cam, kind });
+      cursor = f1;
+      di++;
+    } else {
+      const gap = nextGap();
+      if (gap >= 240 && gap < 1200) {
+        // silent stretch: cutaway 90–120f at middle
+        const cLen = Math.min(110, Math.max(80, gap - 120));
+        const mid = cursor + gap / 2 - cLen / 2;
+        if (mid > cursor + 40) {
+          shots.push({ f0: cursor, f1: mid, cam: IDENTITY_CAM, kind: 'WIDE' });
+          const pts = CUTAWAY_POINTS[scene.bg] || [[960, 560]];
+          const charXs = chars.map((c: any) => c[1]);
+          const pt = pts.filter((pt: any) => charXs.every((cx: number) => Math.abs(cx - pt[0]) > 260))
+            [(di + Math.floor(cursor / 37)) % Math.max(1, pts.filter((pt: any) => charXs.every((cx: number) => Math.abs(cx - pt[0]) > 260)).length)] || pts[pts.length - 1];
+          shots.push({ f0: mid, f1: mid + cLen, cam: { s: 1.75, px: pt[0], py: pt[1] }, kind: 'CUTAWAY' });
+          cursor = mid + cLen;
+        } else {
+          shots.push({ f0: cursor, f1: Math.min(s1, cursor + gap), cam: IDENTITY_CAM, kind: 'WIDE' });
+          cursor += gap;
+        }
+      } else if (gap >= 1200) {
+        // very long narration: WIDE → CUTAWAY → WIDE
+        const pts = CUTAWAY_POINTS[scene.bg] || [[960, 560]];
+        const charXs2 = chars.map((c: any) => c[1]);
+        const freePts = pts.filter((pt: any) => charXs2.every((cx: number) => Math.abs(cx - pt[0]) > 260));
+        const pt = (freePts.length ? freePts : pts)[(di + Math.floor(cursor / 53)) % (freePts.length || pts.length)];
+        const c0 = cursor + gap * 0.3, c1 = cursor + gap * 0.3 + 150;
+        shots.push({ f0: cursor, f1: c0, cam: IDENTITY_CAM, kind: 'WIDE' });
+        shots.push({ f0: c0, f1: c1, cam: { s: 1.75, px: pt[0], py: pt[1] }, kind: 'CUTAWAY' });
+        shots.push({ f0: c1, f1: Math.min(s1, c1 + Math.min(gap * 0.4, 900)), cam: IDENTITY_CAM, kind: 'WIDE' });
+        cursor = Math.min(s1, c1 + Math.min(gap * 0.4, 900));
+      } else {
+        shots.push({ f0: cursor, f1: Math.min(s1, cursor + Math.max(gap, 30)), cam: IDENTITY_CAM, kind: 'WIDE' });
+        cursor += Math.max(gap, 30);
+      }
+    }
+  }
+  // merge degenerate + fill to s1
+  const merged: Shot[] = [];
+  for (const sh of shots) {
+    if (sh.f1 - sh.f0 < 22 && merged.length) {
+      merged[merged.length - 1].f1 = sh.f1;
+    } else merged.push(sh);
+  }
+  if (merged.length) merged[merged.length - 1].f1 = s1;
+  return merged;
+};
+
+const camTransform = (c: Cam) =>
+  c.s === 1 ? undefined : `translate(${c.px}, ${c.py}) scale(${c.s}) translate(${-c.px}, ${-c.py})`;
+
+// ---------------- character-on-scene v3 ----------------
 const WALK_DUR = 70;
 const seedOf = (id: string) => id.split('').reduce((a, c) => a + c.charCodeAt(0) * 7, 0);
 
@@ -220,7 +319,6 @@ const CharacterInScene: React.FC<{
   const absF = frame;
   const seed = seedOf(id as string);
 
-  // --- entrance: real walk cycle from off-screen edge (v2) ---
   const isNew = !prevIds.has(id) && scene.startFrame > 0;
   const walking = isNew && fis < WALK_DUR;
   const dir: 1 | -1 = x < 960 ? 1 : -1;
@@ -231,7 +329,6 @@ const CharacterInScene: React.FC<{
   const wx = walking ? startX + (x - startX) * wt : x;
   const facingEff = walking ? (dir === 1 ? 'right' : 'left') : facing;
 
-  // --- dialogue windows ---
   const wins = scene.mouths || [];
   const myWin = wins.find((w: any) => w.char === id && absF >= w.startFrame && absF <= w.endFrame);
   const speaking = !!myWin;
@@ -239,20 +336,23 @@ const CharacterInScene: React.FC<{
   const speaker = speakerWin?.char ?? null;
   const spPos = speaker ? scene.chars.find((c: any) => c[0] === speaker) : null;
 
-  // --- natural lip-sync: 4-phase viseme cycle (wide → half → closed → half) ---
   let mouth: 'closed' | 'open' | 'half' = 'closed';
   if (myWin) {
     const ph = (absF - myWin.startFrame) % 24;
     mouth = ph < 8 ? 'open' : ph < 13 ? 'half' : ph < 18 ? 'closed' : 'half';
   }
 
-  // --- natural blinking: two independent irregular cycles + occasional double blink ---
   const p1 = 150 + (seed % 90);
   const p2 = 310 + (seed % 140);
   const blinking = ((absF + seed) % p1) < 3 || ((absF + seed * 3) % p2) < 2;
-  const effExpr = blinking ? 'calm' : expr;
 
-  // --- eye contact: listeners look at the speaker; speaker glances at partner ---
+  // expression: exprAt beats override plan expr
+  let effExpr: string = expr;
+  const beat = (scene.exprAt || []).find((e: any) => e.char === id && absF >= e.startFrame && absF <= e.endFrame);
+  if (beat) effExpr = beat.expr;
+  if (blinking) effExpr = 'calm';
+
+  // eye contact
   let pupilShift = 0;
   if (spPos && speaker !== id) {
     pupilShift = Math.sign(spPos[1] - x) * 3.4;
@@ -262,9 +362,10 @@ const CharacterInScene: React.FC<{
   }
   const headNod = myWin ? Math.sin((absF - myWin.startFrame) / 10) * 1.8 : 0;
 
-  // --- speaking hand gestures (pose-to-pose bursts; only on idle/front base pose) ---
+  // gestures during speech (unless a full-body action owns the arms)
   let armsEff = arms;
-  if (myWin && !walking && (arms === 'idle' || arms === 'front')) {
+  const act = (scene.actions || {})[id as string];
+  if (myWin && !walking && !act && (arms === 'idle' || arms === 'front')) {
     const g = (absF - myWin.startFrame) % 66;
     armsEff = g < 24 ? 'gesture' : g < 38 ? arms : g < 56 ? 'gesture' : arms;
   }
@@ -275,8 +376,82 @@ const CharacterInScene: React.FC<{
       facing={facingEff} arms={armsEff as any}
       t={fis} walkFrame={walking ? fis : undefined}
       pupilShift={pupilShift} headNod={headNod}
+      action={act}
     />
   );
+};
+
+// ---------------- v3 FX layer (subtle, style-flat) ----------------
+const EmotionFX: React.FC<{ scene: any; frame: number }> = ({ scene, frame }) => {
+  const fis = frame - scene.startFrame;
+  const els: React.ReactNode[] = [];
+  (scene.chars || []).forEach((c: any, i: number) => {
+    const [id, x, y, sc] = c;
+    const act = (scene.actions || {})[id];
+    if (!act) return;
+    const H = charHeight(id, sc);
+    const hx = x; const hy = y - H * 0.92;
+    if (act === 'cry') {
+      const ph = (fis + i * 13) % 42;
+      const dy = ph * 1.5;
+      els.push(
+        <g key={`cry${i}`} opacity={Math.max(0, 1 - ph / 42) * 0.85}>
+          <ellipse cx={hx - 9} cy={hy + dy} rx={3.4} ry={5} fill="#9FB8C8" stroke={OUTLINE} strokeWidth={1.5} />
+          <ellipse cx={hx + 9} cy={hy + dy * 0.8 + 8} rx={3} ry={4.4} fill="#9FB8C8" stroke={OUTLINE} strokeWidth={1.5} />
+        </g>
+      );
+    }
+    if (act === 'anger') {
+      const pulse = 1 + Math.sin(fis / 9) * 0.08;
+      els.push(
+        <g key={`ang${i}`} transform={`translate(${hx + 34}, ${hy - 26}) scale(${pulse})`} opacity={0.9}>
+          {[-8, 0, 8].map((o, k) => (
+            <path key={k} d={`M ${o - 4} 0 L ${o} -11 L ${o + 4} 0 M ${o - 4} 2 L ${o + 4} 2`} stroke="#B5432E" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+          ))}
+        </g>
+      );
+    }
+    if (act === 'surprise') {
+      const pop = interpolate(fis % 50, [0, 8, 30, 50], [0, 1.15, 1, 0.6], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      els.push(
+        <g key={`sup${i}`} transform={`translate(${hx + 36}, ${hy - 34}) scale(${pop})`} opacity={0.92}>
+          <rect x={-5} y={-24} width={10} height={26} rx={5} fill="#B5432E" stroke={OUTLINE} strokeWidth={2.5} />
+          <circle cx={0} cy={14} r={6} fill="#B5432E" stroke={OUTLINE} strokeWidth={2.5} />
+        </g>
+      );
+    }
+    if (act === 'dig') {
+      // soil flecks while digging
+      const ph = (fis + i * 7) % 34;
+      if (ph < 16) {
+        els.push(
+          <g key={`dig${i}`} opacity={Math.max(0, 1 - ph / 16) * 0.7}>
+            <circle cx={x + 26 + ph * 2} cy={y - 20 - ph * 2.4} r={3.4} fill="#8A6A45" stroke={OUTLINE} strokeWidth={1.5} />
+            <circle cx={x + 40 + ph * 1.4} cy={y - 26 - ph * 1.6} r={2.6} fill="#8A6A45" stroke={OUTLINE} strokeWidth={1.2} />
+          </g>
+        );
+      }
+    }
+  });
+  return <>{els}</>;
+};
+
+// dig mound + spade attach for dig actions (position next to digger)
+const ActionProps: React.FC<{ scene: any }> = ({ scene }) => {
+  const els: React.ReactNode[] = [];
+  (scene.chars || []).forEach((c: any, i: number) => {
+    const [id, x, y] = c;
+    const act = (scene.actions || {})[id];
+    if (act === 'dig') {
+      els.push(
+        <g key={`ap${i}`}>
+          <Spade x={x + 42} y={y} s={0.95} />
+          <DigMound x={x + 70} y={y - 2} />
+        </g>
+      );
+    }
+  });
+  return <>{els}</>;
 };
 
 // ---------------- scene rendering ----------------
@@ -288,42 +463,59 @@ const SceneView: React.FC<{ scene: any; prevScene: any }> = ({ scene, prevScene 
   const BG = SET_MAP[scene.bg];
   const prevIds = new Set<string>((prevScene?.chars || []).map((c: any) => c[0] as string));
 
-  const wins = scene.mouths || [];
-  const speakerWin = wins.find((w: any) => frame >= w.startFrame && frame <= w.endFrame);
-  const speakerXNow = speakerWin ? scene.chars.find((c: any) => c[0] === speakerWin.char)?.[1] ?? null : null;
-  const cam = getCam(scene, frame - scene.startFrame, speakerXNow);
+  // v3 shot engine
+  const shots = React.useMemo(() => computeShots(scene), [scene]);
+  const shot = shots.find((sh) => frame >= sh.f0 && frame < sh.f1) || shots[0] || { f0: scene.startFrame, f1: scene.endFrame, cam: IDENTITY_CAM, kind: 'WIDE' };
+  const cam = shot.cam;
 
-  // head bounding boxes in screen space (bubble must never cover a face)
+  // head bboxes in screen space (bubble safety)
   const heads = (scene.chars || []).map((c: any) => {
     const [id, cx, cy, sc] = c;
     const H = charHeight(id, sc);
-    const [sx0, sy0] = camApply(cam, cx - H * 0.16, cy - H * 1.0);
-    const [sx1, sy1] = camApply(cam, cx + H * 0.16, cy - H * 0.58);
+    const sit = (scene.actions || {})[id] === 'sit';
+    const topY = sit ? cy - H * 0.62 : cy - H * 1.0;
+    const botY = sit ? cy - H * 0.16 : cy - H * 0.58;
+    const [sx0, sy0] = camApply(cam, cx - H * 0.17, topY);
+    const [sx1, sy1] = camApply(cam, cx + H * 0.17, botY);
     return { x0: Math.min(sx0, sx1), x1: Math.max(sx0, sx1), y0: Math.min(sy0, sy1), y1: Math.max(sy0, sy1) };
   });
+  // v3: baked bench crowd (tribunal bg) also protects its heads
+  if (scene.bg === 'tribunal') {
+    for (const [bx0, by0] of [[1100, 838], [1240, 838], [1480, 888], [1610, 888]]) {
+      const bh = 415 * 0.62;
+      const [sx0, sy0] = camApply(cam, bx0 - bh * 0.17, by0 - bh * 0.62);
+      const [sx1, sy1] = camApply(cam, bx0 + bh * 0.17, by0 - bh * 0.16);
+      heads.push({ x0: Math.min(sx0, sx1), x1: Math.max(sx0, sx1), y0: Math.min(sy0, sy1), y1: Math.max(sy0, sy1) });
+    }
+  }
   const overlapsFace = (bx: number, by: number, w: number, h: number) =>
     heads.some((hb: any) => bx < hb.x1 + 26 && bx + w > hb.x0 - 26 && by < hb.y1 + 20 && by + h > hb.y0 - 20);
 
-  // props: plan props + v2 narrator-visual extras
-  const cardKeys = ['banner', 'title', 'caption', 'sub'];
-  const propNames = [
-    ...new Set([
-      ...Object.keys(scene.props).filter((k) => !cardKeys.includes(k)),
-      ...(EXTRA_PROPS[scene.id] || []),
-    ]),
-  ];
+  const cardKeys = ['banner', 'title', 'caption', 'sub', 'title_window', 'caption_window'];
+  const propNames = [...new Set(Object.keys(scene.props).filter((k) => !cardKeys.includes(k)))];
+
+  // bubble visibility window inside current shot is absolute (frame-based)
+  const bubVisible = (scene.bubbles || []).filter((b: any) => frame >= b.startFrame && frame < b.endFrame);
+
+  // title/caption windows (v3: short, non-blocking)
+  const tw = scene.props.title_window;
+  const cw = scene.props.caption_window;
+  const showTitle = scene.props.title && (!tw || (frame >= tw[0] && frame < tw[1]));
+  const showCaption = scene.props.caption && (!cw || (frame >= cw[0] && frame < cw[1]));
 
   return (
     <g>
       <g transform={camTransform(cam)}>
         {BG ? <BG frame={frame - scene.startFrame} /> : null}
+        {propNames.map((p) => (
+          <Props key={p} name={p} frame={frame - scene.startFrame} />
+        ))}
+        <ActionProps scene={scene} />
         {(scene.chars || []).map((c: any, i: number) => (
           <CharacterInScene key={`${scene.id}-${c[0]}-${i}`} spec={c} scene={scene}
             prevIds={prevIds} charIndex={i} frame={frame} />
         ))}
-        {propNames.map((p) => (
-          <Props key={p} name={p} frame={frame - scene.startFrame} />
-        ))}
+        <EmotionFX scene={scene} frame={frame} />
       </g>
 
       {scene.overlay === 'night' && <NightOverlaySVG />}
@@ -331,41 +523,42 @@ const SceneView: React.FC<{ scene: any; prevScene: any }> = ({ scene, prevScene 
       {scene.overlay === 'rain' && <RainOverlaySVG />}
       {scene.overlay === 'vignette' && <VignetteSVG />}
 
-      {/* dialogue bubbles — placed by solver, tail always toward speaker, never on a face */}
-      {(scene.bubbles || []).map((b: any, i: number) => {
-        const relStart = b.startFrame - scene.startFrame;
-        const relEnd = b.endFrame - scene.startFrame;
+      {/* bubbles — one at a time, solver-placed, tail to speaker */}
+      {bubVisible.map((b: any, i: number) => {
         const h = bubbleH(b.text);
         const anchor = (scene.chars || []).find((c: any) => c[0] === b.char);
         let bx = 650, by = 86, tailX = BUBBLE_W / 2, tailH = 40;
         if (anchor) {
           const [id, ax0, ay0, sc] = anchor;
           const H = charHeight(id, sc);
-          const [ax, ayTop] = camApply(cam, ax0, ay0 - H * 0.99);
+          const sit = (scene.actions || {})[id] === 'sit';
+          const headTop = sit ? ay0 - H * 0.62 : ay0 - H * 0.99;
+          const [ax, ayTop] = camApply(cam, ax0, headTop);
           const cands: Array<[number, number]> = [
-            [Math.min(Math.max(ax - BUBBLE_W / 2, 40), 1920 - BUBBLE_W - 40), ayTop - h - 60],
+            [Math.min(Math.max(ax - BUBBLE_W / 2, 40), 1920 - BUBBLE_W - 40), Math.max(86, ayTop - h - 60)],
             [Math.min(Math.max(ax - BUBBLE_W / 2, 40), 1920 - BUBBLE_W - 40), 86],
             [40, Math.min(Math.max(ayTop - h * 0.5, 86), 900)],
             [1920 - BUBBLE_W - 40, Math.min(Math.max(ayTop - h * 0.5, 86), 900)],
-            [Math.min(Math.max(ax - BUBBLE_W / 2, 40), 1920 - BUBBLE_W - 40), ayTop - h - 150],
+            [Math.min(Math.max(ax - BUBBLE_W / 2, 40), 1920 - BUBBLE_W - 40), 940 - h],
           ];
           const pick = cands.find(([cx0, cy0]) => !overlapsFace(cx0, cy0, BUBBLE_W, h)) ?? cands[4];
           bx = pick[0]; by = pick[1];
           tailX = Math.min(BUBBLE_W - 70, Math.max(70, ax - bx));
-          tailH = Math.min(180, Math.max(30, ayTop + 26 - (by + h)));
+          tailH = Math.min(190, Math.max(30, ayTop + 26 - (by + h)));
         } else if (b.from === 'right') {
           bx = 1920 - BUBBLE_W - 60; by = 400;
         }
         return (
           <SpeechBubbleSVG key={i} text={b.text} x={bx} y={by} width={BUBBLE_W}
             tailX={tailX} tailH={tailH}
-            delay={Math.max(0, relStart)} hideAfter={relEnd > 0 ? relEnd : undefined} />
+            delay={Math.max(0, b.startFrame)}
+            hideAfter={b.endFrame} />
         );
       })}
 
       {scene.props.banner && <BannerSVG text={scene.props.banner} />}
-      {scene.props.title && <TitleCardSVG text={scene.props.title} sub={scene.props.sub} variant="yellow" />}
-      {scene.props.caption && <CaptionCardSVG text={scene.props.caption} />}
+      {showTitle && <TitleCardSVG text={scene.props.title} sub={scene.props.sub} variant="yellow" />}
+      {showCaption && <CaptionCardSVG text={scene.props.caption} />}
     </g>
   );
 };
@@ -385,6 +578,7 @@ export const StoryAnimation: React.FC = () => {
         <SceneView scene={scene} prevScene={prev} />
       </svg>
       <Audio src={staticFile('audio/Narration.wav')} />
+      <Audio src={staticFile('audio/ambience.mp3')} volume={0.85} />
     </AbsoluteFill>
   );
 };
