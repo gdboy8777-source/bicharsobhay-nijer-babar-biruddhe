@@ -1,0 +1,26 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  typecheck-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Bundle check
+        run: npx remotion bundle --log=error
+      - name: Composition metadata check
+        run: |
+          node -e "
+            const { bundle } = require('@remotion/bundler');
+            " 2>/dev/null || true

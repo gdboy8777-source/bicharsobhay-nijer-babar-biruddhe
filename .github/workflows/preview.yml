@@ -1,0 +1,33 @@
+name: preview-stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Comma-separated frame numbers to render"
+        default: "0,300,600,900,1200,1800,2400,3000,3600,4200"
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Render approval sheets + stills
+        run: |
+          npx remotion still CharacterSheet out/character_sheet.png --log=error
+          npx remotion still EnvironmentSheet out/environment_sheet.png --log=error
+          npx remotion still KeySceneBoard out/key_scene_board.png --frame=20 --log=error
+          IFS=',' read -ra FRAMES <<< "${{ inputs.frames || '0,300,600,900,1200' }}"
+          for f in "${FRAMES[@]}"; do
+            npx remotion still StoryAnimation out/story_frame_$f.png --frame="$f" --log=error || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-stills
+          path: out/*.png
+          retention-days: 14

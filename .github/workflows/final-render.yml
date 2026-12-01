@@ -1,0 +1,70 @@
+name: final-render
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments:
+        description: "Number of segments to render then concat"
+        default: "6"
+
+jobs:
+  render-segments:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        segment: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render segment
+        run: node scripts/render-segment.js ${{ matrix.segment }} ${{ inputs.segments || 6 }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.segment }}
+          path: out/segment_${{ matrix.segment }}.mp4
+          retention-days: 7
+
+  concat-release:
+    needs: render-segments
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: segs
+          merge-multiple: false
+      - name: Concat segments
+        run: |
+          mkdir -p out
+          for i in 0 1 2 3 4 5; do echo "file '../segs/segment-$i/segment_$i.mp4'" >> out/list.txt; done
+          ffmpeg -f concat -safe 0 -i out/list.txt -c copy out/video_full.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/video_full.mp4
+      - name: Verify output
+        run: node scripts/verify-output.js out/video_full.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: out/video_full.mp4
+          retention-days: 30
+      - name: Create Release with MP4
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: "Final render v${{ github.run_number }}"
+          files: out/video_full.mp4
+          body: |
+            Final MP4 — 1920×1080, 30fps, H.264, audio-synced narration.
+            QA: see production/quality_report.md
