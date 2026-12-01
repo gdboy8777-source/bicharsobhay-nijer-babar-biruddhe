@@ -131,7 +131,16 @@ export const SpotlightOverlay: React.FC = () => (
 // ======================= SVG-context versions (for composing scenes in one <svg>) =======================
 
 // SVG speech bubble using foreignObject (Chromium/Remotion renders it)
-export const SpeechBubbleSVG: React.FC<BubbleSpec & { delay?: number; hideAfter?: number }> = ({ text, from, x, y, width = 520, delay = 0, hideAfter }) => {
+export const SpeechBubbleSVG: React.FC<{
+  text: string;
+  x: number;            // top-left corner of bubble box (screen space)
+  y: number;
+  width?: number;
+  tailX?: number;       // px from bubble left edge where tail attaches — points to speaker
+  tailH?: number;       // tail length toward speaker's head
+  delay?: number;
+  hideAfter?: number;
+}> = ({ text, x, y, width = 620, tailX = width / 2, tailH = 34, delay = 0, hideAfter }) => {
   const frame = useCurrentFrame();
   const pop = interpolate(frame, [delay, delay + 12], [0.85, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.3)),
@@ -143,9 +152,11 @@ export const SpeechBubbleSVG: React.FC<BubbleSpec & { delay?: number; hideAfter?
   const vis = fade * outFade;
   if (vis <= 0.01) return null;
   const h = Math.max(120, Math.ceil(text.length / 22) * 66 + 40);
+  const tx = Math.min(width - 60, Math.max(60, tailX));
   return (
-    <g transform={`translate(${from === 'right' ? x - width : x}, ${y - h})`} opacity={vis}>
-      <g transform={`scale(${pop})`} style={{ transformOrigin: from === 'left' ? `${x}px ${y}px` : `${x}px ${y}px` }}>
+    <g transform={`translate(${x}, ${y})`} opacity={vis}>
+      <g transform={`scale(${pop})`} style={{ transformOrigin: `${x + tx}px ${y + h + tailH}px` }}>
+        <rect x={0} y={0} width={width} height={h} rx={24} fill="#FFFFFF" opacity={0.97} />
         <foreignObject x={0} y={0} width={width} height={h}>
           <div style={{
             background: '#FFFFFF', borderRadius: 22, padding: '18px 28px',
@@ -155,13 +166,8 @@ export const SpeechBubbleSVG: React.FC<BubbleSpec & { delay?: number; hideAfter?
             {text}
           </div>
         </foreignObject>
-        {/* tail */}
-        <path
-          d={from === 'left'
-            ? `M ${56} ${h} L ${84} ${h + 30} L ${112} ${h} Z`
-            : `M ${width - 112} ${h} L ${width - 84} ${h + 30} L ${width - 56} ${h} Z`}
-          fill="#FFFFFF"
-        />
+        {/* tail — always points down toward the speaker's head */}
+        <path d={`M ${tx - 22} ${h - 2} L ${tx + 22} ${h - 2} L ${tx} ${h + tailH} Z`} fill="#FFFFFF" opacity={0.98} />
       </g>
     </g>
   );

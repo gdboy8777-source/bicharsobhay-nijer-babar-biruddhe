@@ -29,6 +29,17 @@ const CrossHatchDefs: React.FC = () => (
       <rect width={64} height={64} fill={WALL_STRIPE_A} />
       <rect width={32} height={64} fill={WALL_STRIPE_B} />
     </pattern>
+    <pattern id="plaster" width={110} height={110} patternUnits="userSpaceOnUse">
+      <circle cx={18} cy={22} r={2.4} fill={OUTLINE} opacity={0.10} />
+      <circle cx={72} cy={58} r={3} fill={OUTLINE} opacity={0.08} />
+      <circle cx={46} cy={88} r={2} fill={OUTLINE} opacity={0.10} />
+      <circle cx={94} cy={18} r={2.2} fill={OUTLINE} opacity={0.09} />
+      <path d="M 30 64 l 12 8" stroke={OUTLINE} strokeWidth={1.5} opacity={0.10} />
+    </pattern>
+    <pattern id="matp" width={14} height={14} patternUnits="userSpaceOnUse">
+      <path d="M 0 3.5 H 14 M 0 10.5 H 14" stroke={OUTLINE} strokeWidth={1.6} opacity={0.22} />
+      <path d="M 3.5 0 V 14 M 10.5 0 V 14" stroke={OUTLINE} strokeWidth={1.2} opacity={0.14} />
+    </pattern>
   </defs>
 );
 
@@ -108,8 +119,195 @@ const TeaCup: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 })
   </g>
 );
 
+
+// ---------- v2 ambient / enrichment helpers ----------
+const Chatai: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 340 }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <rect x={-w / 2} y={-12} width={w} height={26} rx={8} fill="#C7A96A" stroke={OUTLINE} strokeWidth={3.5} />
+    <rect x={-w / 2} y={-12} width={w} height={26} rx={8} fill="url(#matp)" />
+  </g>
+);
+
+const FlagLine: React.FC<{ x1: number; x2: number; y: number; frame: number }> = ({ x1, x2, y, frame }) => {
+  const n = 9; const dx = (x2 - x1) / (n - 1);
+  const cols = [CLOTH.rust, CLOTH.mustard, CLOTH.teal, CLOTH.cream, CLOTH.brick];
+  return (
+    <g>
+      <path d={`M ${x1} ${y} Q ${(x1 + x2) / 2} ${y + 18} ${x2} ${y}`} stroke={OUTLINE} strokeWidth={3} fill="none" />
+      {Array.from({ length: n }).map((_, i) => {
+        const fx = x1 + i * dx; const sag = Math.sin((i / (n - 1)) * Math.PI) * 14;
+        const fl = Math.sin(frame / 28 + i * 1.3) * 4;
+        return <path key={i} d={`M ${fx - 14} ${y + sag} L ${fx + 14} ${y + sag} L ${fx + fl} ${y + sag + 34} Z`}
+          fill={cols[i % cols.length]} stroke={OUTLINE} strokeWidth={2.5} />;
+      })}
+    </g>
+  );
+};
+
+const Steam: React.FC<{ x: number; y: number; frame: number; dark?: boolean; s?: number }> = ({ x, y, frame, dark, s = 1 }) => {
+  const col = dark ? '#5A5248' : '#FFFFFF';
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${s})`} opacity={dark ? 0.5 : 0.55}>
+      {[0, 1, 2].map((i) => {
+        const ph = ((frame + i * 30) % 90) / 90;
+        const py = -ph * 70; const px = Math.sin(ph * 6 + i) * 12; const r = 8 + ph * 14;
+        return <circle key={i} cx={px} cy={py} r={r} fill={col} opacity={0.55 * (1 - ph)} />;
+      })}
+    </g>
+  );
+};
+
+const Stars: React.FC<{ frame: number }> = ({ frame }) => (
+  <g>
+    {[[160, 140], [420, 90], [760, 150], [1100, 100], [1380, 160], [1700, 110], [600, 220], [1250, 230]].map(([sx, sy], i) => {
+      const op = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(frame / 22 + i * 2.1));
+      return <circle key={i} cx={sx} cy={sy} r={2.6} fill="#E8E4DC" opacity={op} />;
+    })}
+  </g>
+);
+
+const Moon: React.FC = () => (
+  <g transform="translate(1520, 190)">
+    <circle r={150} fill={WARM_GLOW} opacity={0.07} />
+    <circle r={46} fill="#E8E4DC" opacity={0.92} />
+    <circle cx={20} cy={-10} r={40} fill={NIGHT_BASE} />
+  </g>
+);
+
+const Fireflies: React.FC<{ frame: number }> = ({ frame }) => (
+  <g>
+    {[[380, 600], [700, 660], [980, 580], [1240, 690], [1500, 620], [560, 720]].map(([fx, fy], i) => {
+      const op = Math.max(0, Math.sin(frame / 14 + i * 2.6)) * 0.9;
+      const dx = Math.sin(frame / 40 + i) * 26; const dy = Math.cos(frame / 33 + i * 2) * 14;
+      return (
+        <g key={i}>
+          <circle cx={fx + dx} cy={fy + dy} r={5} fill={WARM_GLOW} opacity={op} />
+          <circle cx={fx + dx} cy={fy + dy} r={2} fill="#FFF2C0" opacity={op} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+const GrassTuft: React.FC<{ x: number; y: number; s?: number; frame?: number }> = ({ x, y, s = 1, frame = 0 }) => {
+  const sw = Math.sin(frame / 55 + x) * 2;
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${s})`} opacity={0.85}>
+      {[-8, 0, 8].map((o, i) => (
+        <path key={i} d={`M ${o} 0 Q ${o + sw} -10 ${o * 1.6 + sw} -20`} stroke={i === 1 ? '#5E7A48' : '#6E8A52'} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+      ))}
+    </g>
+  );
+};
+
+const HayStack: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`}>
+    <path d="M -70 0 Q -60 -60 0 -74 Q 60 -60 70 0 Z" fill="#D8B96A" stroke={OUTLINE} strokeWidth={4} />
+    <path d="M -50 -18 Q 0 -40 50 -18 M -38 -40 Q 0 -56 38 -40" stroke={OUTLINE} strokeWidth={2} fill="none" opacity={0.35} />
+    <ellipse cx={0} cy={2} rx={76} ry={10} fill="#3A2A1E22" />
+  </g>
+);
+
+const Kolshi: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`}>
+    <path d="M -20 -46 Q -30 -46 -28 -30 L -24 0 L 24 0 L 28 -30 Q 30 -46 20 -46 Z" fill="#B5764A" stroke={OUTLINE} strokeWidth={3.5} />
+    <ellipse cx={0} cy={-48} rx={14} ry={5} fill="#8A5A36" stroke={OUTLINE} strokeWidth={3} />
+    <ellipse cx={0} cy={2} rx={26} ry={6} fill="#3A2A1E22" />
+  </g>
+);
+
+const Hen: React.FC<{ x: number; y: number; s?: number; frame?: number }> = ({ x, y, s = 1, frame = 0 }) => {
+  const peck = frame % 90 < 12 ? 6 : 0;
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={-14} rx={22} ry={14} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={3.5} />
+      <circle cx={16} cy={-30 - peck} r={9} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={3.5} />
+      <path d={`M 24 ${-34 - peck} L 32 ${-32 - peck} L 24 ${-29 - peck} Z`} fill={CLOTH.mustard} stroke={OUTLINE} strokeWidth={2} />
+      <path d="M 12 -44 Q 16 -50 20 -44" stroke={CLOTH.rust} strokeWidth={3} fill="none" />
+      <ellipse cx={0} cy={2} rx={24} ry={5} fill="#3A2A1E22" />
+    </g>
+  );
+};
+
+const LeafSway: React.FC<{ x: number; y: number; frame: number; s?: number }> = ({ x, y, frame, s = 1 }) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`}>
+    {[-50, -15, 20, 55].map((o, i) => {
+      const sw = Math.sin(frame / 48 + i * 1.5) * 3.5;
+      return <path key={i} d={`M ${o * 0.4} -80 Q ${o + sw} -130 ${o * 2.1 + sw} -90`} stroke={FOLIAGE_DEEP} strokeWidth={11} fill="none" strokeLinecap="round" />;
+    })}
+  </g>
+);
+
+const Cracks: React.FC<{ pts: [number, number][] }> = ({ pts }) => (
+  <g stroke={OUTLINE} strokeWidth={2.5} fill="none" opacity={0.35} strokeLinecap="round">
+    {pts.map(([cx, cy], i) => <path key={i} d={`M ${cx} ${cy} l 14 22 l -10 18 l 16 26`} />)}
+  </g>
+);
+
+const KanthaWall: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <path d="M -110 0 L 110 0 L 96 130 Q 0 148 -96 130 Z" fill={CLOTH.maroon} stroke={OUTLINE} strokeWidth={4} />
+    <path d="M -70 40 Q 0 70 70 40 M -60 90 Q 0 118 60 90" stroke={CLOTH.cream} strokeWidth={3.5} fill="none" opacity={0.7} />
+    <circle cx={0} cy={62} r={16} fill={CLOTH.mustard} stroke={OUTLINE} strokeWidth={2.5} opacity={0.9} />
+  </g>
+);
+
+const Sachets: React.FC<{ x: number; y: number; frame: number }> = ({ x, y, frame }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <line x1={-20} y1={0} x2={200} y2={0} stroke={OUTLINE} strokeWidth={3} />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <g key={i} transform={`translate(${i * 44}, ${Math.sin(frame / 40 + i) * 4})`}>
+        <line x1={0} y1={0} x2={0} y2={40} stroke={OUTLINE} strokeWidth={2} />
+        <rect x={-14} y={40} width={28} height={40} rx={4} fill={[CLOTH.rust, CLOTH.teal, CLOTH.mustard, CLOTH.brick, CLOTH.slate][i]} stroke={OUTLINE} strokeWidth={2.5} />
+      </g>
+    ))}
+  </g>
+);
+
+const BookStack: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <rect x={-46} y={-16} width={92} height={16} rx={3} fill={CLOTH.maroon} stroke={OUTLINE} strokeWidth={3} />
+    <rect x={-40} y={-32} width={80} height={16} rx={3} fill={CLOTH.teal} stroke={OUTLINE} strokeWidth={3} />
+    <rect x={-34} y={-46} width={68} height={14} rx={3} fill={CLOTH.mustard} stroke={OUTLINE} strokeWidth={3} />
+  </g>
+);
+
+const OnionBraid: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    <line x1={0} y1={0} x2={0} y2={26} stroke={OUTLINE} strokeWidth={2.5} />
+    {[0, 1, 2, 3].map((i) => (
+      <circle key={i} cx={i % 2 === 0 ? -9 : 9} cy={34 + i * 15} r={11} fill={CLOTH.mustard} stroke={OUTLINE} strokeWidth={2.5} opacity={0.95} />
+    ))}
+  </g>
+);
+
+const DustMotes: React.FC<{ frame: number }> = ({ frame }) => (
+  <g>
+    {[[700, 300], [860, 420], [1020, 520], [1180, 360], [900, 610], [760, 500], [1100, 460], [1300, 560]].map(([mx, my], i) => {
+      const dx = Math.sin(frame / 45 + i * 2) * 30;
+      const dy = (frame * 0.6 + i * 90) % 500;
+      return <circle key={i} cx={mx + dx} cy={my + dy * 0.4} r={3} fill={WARM_GLOW} opacity={0.35} />;
+    })}
+  </g>
+);
+
+const Birds: React.FC<{ frame: number; y?: number }> = ({ frame, y = 200 }) => {
+  const t = ((frame + 200) % 640) / 640;
+  const bx = -300 + t * 2600;
+  const flap = Math.sin(frame / 5) * 6;
+  return (
+    <g transform={`translate(${bx}, ${y + Math.sin(t * 9) * 20})`} opacity={0.75}>
+      {[0, 46, 96].map((o, i) => (
+        <g key={i} transform={`translate(${o}, ${i * 10})`}>
+          <path d={`M -12 ${-flap} Q 0 ${4} 0 0 M 12 ${-flap} Q 0 ${4} 0 0`} stroke={OUTLINE} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
 // ---------- SET-01 Tribunal courtyard ----------
-export const TribunalCourtyard_G: React.FC = () => (
+export const TribunalCourtyard_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     {/* sky */}
@@ -144,10 +342,18 @@ export const TribunalCourtyard_G: React.FC = () => (
     <Character id="villager_a" x={760} y={760} scale={0.5} expr="neutral" facing="right" arms="idle" />
     {/* tea cup on bench + steam (static one-off) */}
     <TeaCup x={1290} y={838} s={1.1} />
-    <path d="M 1290 830 Q 1284 816 1290 804" stroke={OUTLINE} strokeWidth={3} fill="none" opacity={0.35} strokeLinecap="round" />
+    <Steam x={1290} y={832} frame={frame} s={0.7} />
+    {/* --- v2 enrichment: BD courtyard details --- */}
+    <rect x={330} y={210} width={1260} height={420} fill="url(#plaster)" opacity={0.5} />
+    <FlagLine x1={430} x2={1590} y={236} frame={frame} />
+    <Chatai x={1155} y={898} w={360} />
+    <Chatai x={1530} y={948} w={310} />
+    {[[80, 644, 1.1], [500, 636, 0.9], [980, 636, 1.0], [1790, 646, 1.2]].map(([gx, gy, gs], i) => (
+      <GrassTuft key={i} x={gx} y={gy} s={gs} frame={frame} />
+    ))}
+    <Birds frame={frame} y={150} />
   </>
 );
-
 export const TribunalCourtyard: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <TribunalCourtyard_G />
@@ -155,7 +361,7 @@ export const TribunalCourtyard: React.FC = () => (
 );
 
 // ---------- SET-02 Majid home exterior ----------
-export const HomeExterior_G: React.FC = () => (
+export const HomeExterior_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     <rect width={1920} height={1080} fill="#E8DFC8" />
@@ -169,13 +375,25 @@ export const HomeExterior_G: React.FC = () => (
     <BananaPlant x={1730} y={680} s={1.1} />
     {/* clothesline */}
     <path d="M 1450 560 Q 1600 590 1760 560" stroke={OUTLINE} strokeWidth={3} fill="none" />
-    <rect x={1510} y={575} width={70} height={90} fill={CLOTH.teal} stroke={OUTLINE} strokeWidth={3} />
-    <rect x={1610} y={585} width={60} height={80} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={3} />
+    <g transform={`rotate(${Math.sin(frame / 46) * 2.2}, 1560, 560)`}>
+      <rect x={1510} y={575} width={70} height={90} fill={CLOTH.teal} stroke={OUTLINE} strokeWidth={3} />
+      <rect x={1610} y={585} width={60} height={80} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={3} />
+    </g>
     <line x1={1450} y1={560} x2={1450} y2={640} stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
     <line x1={1760} y1={560} x2={1760} y2={640} stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
+    {/* --- v2 enrichment: homestead details --- */}
+    <HayStack x={130} y={660} s={1.0} />
+    <Kolshi x={1075} y={652} s={1.0} />
+    <Kolshi x={1128} y={656} s={0.78} />
+    <Hen x={1310} y={656} s={1.0} frame={frame} />
+    <LeafSway x={300} y={706} frame={frame} s={0.9} />
+    <LeafSway x={1730} y={686} frame={frame} s={0.8} />
+    {[[420, 646], [660, 642], [1500, 648]].map(([gx, gy], i) => (
+      <GrassTuft key={i} x={gx} y={gy} s={0.9} frame={frame} />
+    ))}
+    <Birds frame={frame} y={130} />
   </>
 );
-
 export const HomeExterior: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <HomeExterior_G />
@@ -183,7 +401,7 @@ export const HomeExterior: React.FC = () => (
 );
 
 // ---------- SET-03 Poor home interior ----------
-export const HomeInterior_G: React.FC = () => (
+export const HomeInterior_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     {/* back wall */}
@@ -223,9 +441,18 @@ export const HomeInterior_G: React.FC = () => (
     <line x1={558} y1={300} x2={558} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={597} y1={300} x2={597} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={636} y1={300} x2={636} y2={400} stroke={OUTLINE} strokeWidth={3} />
+    {/* --- v2 enrichment: interior life --- */}
+    <KanthaWall x={1240} y={280} />
+    <g transform="translate(1520, 470)">
+      <rect x={-120} y={0} width={240} height={16} fill="#B08A5A" stroke={OUTLINE} strokeWidth={3.5} />
+      <Kolshi x={-70} y={0} s={0.6} />
+      <Kolshi x={0} y={0} s={0.5} />
+      <Kolshi x={66} y={0} s={0.55} />
+    </g>
+    <Chatai x={430} y={828} w={520} />
+    <path d="M 1700 0 Q 1680 90 1712 180 Q 1674 260 1706 330" stroke="#F0EDE5" strokeWidth={54} fill="none" opacity={0.28} strokeLinecap="round" />
   </>
 );
-
 export const HomeInterior: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <HomeInterior_G />
@@ -233,7 +460,7 @@ export const HomeInterior: React.FC = () => (
 );
 
 // ---------- SET-04 Kuddus land (day) ----------
-export const KuddusLand_G: React.FC<{ showSurveyStake?: boolean }> = ({ showSurveyStake = false }) => (
+export const KuddusLand_G: React.FC<{ showSurveyStake?: boolean; frame?: number }> = ({ showSurveyStake = false, frame = 0 }) => (
   <>
 <CrossHatchDefs />
     <rect width={1920} height={1080} fill="#E8DFC8" />
@@ -269,9 +496,19 @@ export const KuddusLand_G: React.FC<{ showSurveyStake?: boolean }> = ({ showSurv
         <circle cx={420} cy={690} r={6} fill="#C04030" />
       </g>
     )}
+    {/* --- v2 enrichment: field details --- */}
+    {[[60, 700, 1.0], [160, 760, 0.8], [520, 700, 0.9], [700, 690, 0.85], [860, 700, 1.0], [1080, 690, 0.9], [1240, 700, 1.05], [1400, 690, 0.8], [1760, 700, 1.0]].map(([gx, gy, gs], i) => (
+      <GrassTuft key={i} x={gx} y={gy} s={gs} frame={frame} />
+    ))}
+    <HayStack x={100} y={706} s={0.75} />
+    {[[60, 680], [150, 680], [240, 680], [330, 680], [60, 740], [150, 740], [240, 740], [330, 740]].map(([fx, fy], i) => (
+      <g key={i} stroke={OUTLINE} strokeWidth={3} opacity={0.5}>
+        <line x1={fx - 10} y1={fy - 6} x2={fx + 10} y2={fy + 6} />
+        <line x1={fx - 10} y1={fy + 6} x2={fx + 10} y2={fy - 6} />
+      </g>
+    ))}
   </>
 );
-
 export const KuddusLand: React.FC<{ showSurveyStake?: boolean }> = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <KuddusLand_G showSurveyStake={true} />
@@ -279,7 +516,7 @@ export const KuddusLand: React.FC<{ showSurveyStake?: boolean }> = () => (
 );
 
 // ---------- SET-05 Kuddus home interior ----------
-export const KuddusHome_G: React.FC = () => (
+export const KuddusHome_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     <rect width={1920} height={760} fill={WALL_SAGE} />
@@ -299,9 +536,13 @@ export const KuddusHome_G: React.FC = () => (
     <line x1={1535} y1={300} x2={1535} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={1570} y1={300} x2={1570} y2={400} stroke={OUTLINE} strokeWidth={3} />
     <line x1={1605} y1={300} x2={1605} y2={400} stroke={OUTLINE} strokeWidth={3} />
+    {/* --- v2 enrichment: worn-house texture --- */}
+    <rect width={1920} height={760} fill="url(#plaster)" opacity={0.4} />
+    <Cracks pts={[[420, 340], [960, 500]]} />
+    <Chatai x={760} y={836} w={440} />
+    <Kolshi x={170} y={810} s={0.9} />
   </>
 );
-
 export const KuddusHome: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <KuddusHome_G />
@@ -309,7 +550,7 @@ export const KuddusHome: React.FC = () => (
 );
 
 // ---------- SET-06 Tea shop / market ----------
-export const TeaShop_G: React.FC = () => (
+export const TeaShop_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     {/* tile wall */}
@@ -340,9 +581,21 @@ export const TeaShop_G: React.FC = () => (
     <circle cx={1450} cy={340} r={26} fill={CLOTH.grey} stroke={OUTLINE} strokeWidth={4} />
     <line x1={1630} y1={220} x2={1650} y2={320} stroke={OUTLINE} strokeWidth={4} />
     <path d="M 1626 330 Q 1650 366 1674 330 Z" fill={CLOTH.grey} stroke={OUTLINE} strokeWidth={4} />
+    {/* --- v2 enrichment: tea shop life --- */}
+    <Sachets x={760} y={110} frame={frame} />
+    <Steam x={430} y={372} frame={frame} s={0.9} />
+    <ellipse cx={430} cy={466} rx={56} ry={10} fill={WARM_GLOW} opacity={0.3 + 0.12 * Math.sin(frame / 9)} />
+    <g transform="translate(700, 480)">
+      <rect x={-40} y={-64} width={80} height={64} rx={6} fill="#9AA0A8" stroke={OUTLINE} strokeWidth={3.5} />
+      <rect x={-40} y={-64} width={80} height={14} rx={6} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={2.5} />
+    </g>
+    <g transform="translate(788, 480)">
+      <rect x={-36} y={-52} width={72} height={52} rx={6} fill="#8FA6A0" stroke={OUTLINE} strokeWidth={3.5} />
+      <rect x={-36} y={-52} width={72} height={12} rx={6} fill={CLOTH.cream} stroke={OUTLINE} strokeWidth={2.5} />
+    </g>
+    <Chatai x={960} y={884} w={420} />
   </>
 );
-
 export const TeaShop: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <TeaShop_G />
@@ -350,7 +603,7 @@ export const TeaShop: React.FC = () => (
 );
 
 // ---------- SET-07 Nila-Shafiq room (urban) ----------
-export const NilaRoom_G: React.FC = () => (
+export const NilaRoom_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     {/* striped wallpaper */}
@@ -376,9 +629,17 @@ export const NilaRoom_G: React.FC = () => (
     {/* window */}
     <rect x={300} y={280} width={160} height={120} rx={4} fill="#3A2A1E18" stroke={OUTLINE} strokeWidth={4} />
     <line x1={380} y1={280} x2={380} y2={400} stroke={OUTLINE} strokeWidth={3} />
+    {/* --- v2 enrichment: study corner --- */}
+    <BookStack x={980} y={560} />
+    <g transform="translate(1120, 560)">
+      <ellipse cx={0} cy={-30} rx={70} ry={30} fill={WARM_GLOW} opacity={0.18} />
+      <path d="M -14 0 L -10 -44 L 10 -44 L 14 0 Z" fill={CLOTH.slate} stroke={OUTLINE} strokeWidth={3} />
+      <circle cx={0} cy={-50} r={9} fill={WARM_GLOW} stroke={OUTLINE} strokeWidth={3} />
+    </g>
+    <Chatai x={560} y={868} w={480} />
+    <rect x={300} y={280} width={160} height={120} rx={4} fill="#F0EDE5" opacity={0.12} />
   </>
 );
-
 export const NilaRoom: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <NilaRoom_G />
@@ -386,7 +647,7 @@ export const NilaRoom: React.FC = () => (
 );
 
 // ---------- SET-08 Village kitchen ----------
-export const Kitchen_G: React.FC = () => (
+export const Kitchen_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     <rect width={1920} height={740} fill="#8A7048" />
@@ -418,9 +679,16 @@ export const Kitchen_G: React.FC = () => (
       <rect x={-26} y={-56} width={52} height={22} rx={6} fill={CLOTH.mustard} stroke={OUTLINE} strokeWidth={4} />
     </g>
     <circle cx={1560} cy={240} r={150} fill={WARM_GLOW} opacity={0.18} />
+    {/* --- v2 enrichment: cooking life --- */}
+    <Steam x={1250} y={548} frame={frame} dark s={0.85} />
+    <ellipse cx={1250} cy={726} rx={92} ry={13} fill={WARM_GLOW} opacity={0.26 + 0.14 * Math.sin(frame / 7)} />
+    <OnionBraid x={900} y={110} />
+    <OnionBraid x={986} y={130} />
+    <Kolshi x={1690} y={742} s={0.95} />
+    <Kolshi x={1756} y={744} s={0.75} />
+    <Kolshi x={1814} y={746} s={0.6} />
   </>
 );
-
 export const Kitchen: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <Kitchen_G />
@@ -428,7 +696,7 @@ export const Kitchen: React.FC = () => (
 );
 
 // ---------- SET-09 Night land ----------
-export const NightLand_G: React.FC = () => (
+export const NightLand_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <CrossHatchDefs />
     <rect width={1920} height={1080} fill={NIGHT_BASE} />
@@ -443,9 +711,13 @@ export const NightLand_G: React.FC = () => (
     {/* lantern glow pool */}
     <circle cx={920} cy={700} r={300} fill={WARM_GLOW} opacity={0.13} />
     <circle cx={920} cy={700} r={170} fill={WARM_GLOW} opacity={0.16} />
+    {/* --- v2 enrichment: night life --- */}
+    <Stars frame={frame} />
+    <Moon />
+    <ellipse cx={260} cy={560} rx={240} ry={120} fill="#12100E" />
+    <Fireflies frame={frame} />
   </>
 );
-
 export const NightLand: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <NightLand_G />
@@ -453,14 +725,15 @@ export const NightLand: React.FC = () => (
 );
 
 // ---------- Emotional spotlight insert (near-black + circular spotlight) ----------
-export const SpotlightFrame_G: React.FC = () => (
+export const SpotlightFrame_G: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
   <>
 <rect width={1920} height={1080} fill="#0E0C0A" />
     <circle cx={960} cy={520} r={430} fill="#241E16" opacity={0.85} />
     <circle cx={960} cy={520} r={310} fill="#322A1E" opacity={0.9} />
+    {/* --- v2 enrichment: dust in the light --- */}
+    <DustMotes frame={frame} />
   </>
 );
-
 export const SpotlightFrame: React.FC = () => (
   <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
     <SpotlightFrame_G />

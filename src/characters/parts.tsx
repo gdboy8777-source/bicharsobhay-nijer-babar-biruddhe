@@ -5,14 +5,14 @@ import {
 
 // ---------- shared primitive types ----------
 export type Expr = 'neutral' | 'sad' | 'angry' | 'shock' | 'worry' | 'calm';
-export type Mouth = 'closed' | 'open' | 'oh' | 'smile' | 'frown';
+export type Mouth = 'closed' | 'open' | 'half' | 'oh' | 'smile' | 'frown';
 export type Facing = 'left' | 'right';
 export type ArmPose = 'idle' | 'front' | 'gesture' | 'holdUp' | 'carry';
 
 // ---------- eyes / brows / mouth (face is mirrored via parent <g>) ----------
-export const Eyes: React.FC<{ expr: Expr; cx?: number; cy?: number }> = ({ expr, cx = 0, cy = 0 }) => {
-  // almond eyes: white ellipse + pupil + upper lid line; pupil side-shift for worry/sad
-  const px = expr === 'sad' || expr === 'worry' ? -4 : 0;
+export const Eyes: React.FC<{ expr: Expr; cx?: number; cy?: number; pupilShift?: number }> = ({ expr, cx = 0, cy = 0, pupilShift = 0 }) => {
+  // almond eyes: white ellipse + pupil + upper lid line; pupil side-shift for worry/sad + eye contact
+  const px = (expr === 'sad' || expr === 'worry' ? -4 : 0) + pupilShift;
   const closed = expr === 'calm';
   const eye = (ex: number) => closed ? (
     <path d={`M ${ex - 16} ${cy} Q ${ex} ${cy + 6} ${ex + 16} ${cy}`} stroke={OUTLINE} strokeWidth={4} fill="none" strokeLinecap="round" />
@@ -44,6 +44,8 @@ export const MouthShape: React.FC<{ mouth: Mouth; cy: number }> = ({ mouth, cy }
   switch (mouth) {
     case 'open':
       return <ellipse cx={0} cy={cy} rx={13} ry={17} fill={OUTLINE} stroke={OUTLINE} strokeWidth={3} />;
+    case 'half':
+      return <ellipse cx={0} cy={cy + 2} rx={9} ry={8} fill={OUTLINE} stroke={OUTLINE} strokeWidth={2.5} />;
     case 'oh':
       return <circle cx={0} cy={cy + 2} r={11} fill={OUTLINE} stroke={OUTLINE} strokeWidth={3} />;
     case 'smile':

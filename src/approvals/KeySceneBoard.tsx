@@ -54,7 +54,7 @@ export const KeySceneBoard: React.FC = () => (
         <TribunalCourtyard_G />
         <Character id="majid_present" x={720} y={BASE_Y} scale={1.05} expr="angry" mouth="open" facing="right" arms="gesture" />
         <Character id="kuddus" x={1340} y={BASE_Y} scale={1.02} expr="worry" facing="left" arms="front" />
-        <SpeechBubbleSVG text="আমি কারও জমি দখল করি নাই। জমির মাপ যেটা, সেই হিসাবেই আমি আছি।" from="left" x={200} y={430} width={640} />
+        <SpeechBubbleSVG text="আমি কারও জমি দখল করি নাই। জমির মাপ যেটা, সেই হিসাবেই আমি আছি।" x={-440} y={430} width={640} tailX={550} tailH={40} />
         <VignetteSVG />
       </SceneCell>
 
@@ -67,7 +67,7 @@ export const KeySceneBoard: React.FC = () => (
         ))}
         <Character id="kuddus" x={560} y={BASE_Y} scale={1.0} expr="calm" facing="right" arms="gesture" />
         <Character id="majid_young" x={1220} y={BASE_Y} scale={1.0} expr="sad" facing="left" arms="idle" />
-        <SpeechBubbleSVG text="মজিদ ভাই, ভাবির চিকিৎসা আগে করেন। সময় পাইলে দিয়েন।" from="left" x={200} y={420} width={560} />
+        <SpeechBubbleSVG text="মজিদ ভাই, ভাবির চিকিৎসা আগে করেন। সময় পাইলে দিয়েন।" x={-360} y={420} width={560} tailX={470} tailH={40} />
         <VignetteSVG />
       </SceneCell>
 
@@ -88,7 +88,7 @@ export const KeySceneBoard: React.FC = () => (
         <Character id="nila_present" x={860} y={BASE_Y} scale={1.04} expr="neutral" mouth="open" facing="right" arms="front" />
         <Character id="majid_present" x={1380} y={BASE_Y} scale={0.98} expr="worry" facing="left" arms="idle" />
         <Character id="jaalal" x={420} y={BASE_Y} scale={0.94} expr="calm" facing="right" arms="idle" />
-        <SpeechBubbleSVG text="আব্বা পুরোনো বাঁশের খুঁটিটা তুলছিলেন… পরে কয়েক হাত দূরে আবার পুঁতে দেন।" from="left" x={340} y={400} width={680} />
+        <SpeechBubbleSVG text="আব্বা পুরোনো বাঁশের খুঁটিটা তুলছিলেন… পরে কয়েক হাত দূরে আবার পুঁতে দেন।" x={-340} y={400} width={680} tailX={590} tailH={40} />
         <VignetteSVG />
       </SceneCell>
 
@@ -102,7 +102,7 @@ export const KeySceneBoard: React.FC = () => (
         <Kitchen_G />
         <Character id="amena" x={700} y={BASE_Y} scale={1.02} expr="sad" mouth="open" facing="right" arms="front" />
         <Character id="nila_present" x={1240} y={BASE_Y} scale={1.0} expr="worry" facing="left" arms="idle" />
-        <SpeechBubbleSVG text="তোর আব্বা আমাকে বাঁচাইতে গিয়া ধার নিছিল।" from="left" x={280} y={430} width={520} />
+        <SpeechBubbleSVG text="তোর আব্বা আমাকে বাঁচাইতে গিয়া ধার নিছিল।" x={-240} y={430} width={520} tailX={430} tailH={40} />
         <VignetteSVG />
       </SceneCell>
 
@@ -110,7 +110,7 @@ export const KeySceneBoard: React.FC = () => (
         <KuddusLand_G showSurveyStake />
         <Character id="majid_present" x={900} y={BASE_Y} scale={1.06} expr="calm" mouth="closed" facing="left" arms="front" />
         <Character id="nila_daughter" x={1290} y={BASE_Y} scale={1.15} expr="neutral" facing="left" arms="idle" />
-        <SpeechBubbleSVG text="দাদু, এই খুঁটিগুলা লাল সুতা দিয়া বাঁধছ কেন?" from="right" x={1240} y={420} width={560} />
+        <SpeechBubbleSVG text="দাদু, এই খুঁটিগুলা লাল সুতা দিয়া বাঁধছ কেন?" x={680} y={420} width={560} tailX={90} tailH={40} />
         <VignetteSVG />
       </SceneCell>
 
